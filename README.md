@@ -10,7 +10,7 @@ npm run build && npm run lint
 
 - Projects, copy and links: `src/content/projects.ts`. Name, email and site links: `src/content/site.ts`.
 - Screenshots: `public/media/<project>/`. They are imported, so a missing file fails the build.
-- Home gallery: put `mark.svg`, `preview.webp` and a 16:9 video in `public/media/<slug>/`. Set `video: true` for `intro.mp4`. Projects without an intro use `preview.mp4`.
+- Put `mark.svg`, `preview.webp` and a 16:9 video in `public/media/<slug>/`. Set `video: true` for `intro.mp4`. Projects without an intro use `preview.mp4`. Selected work features projects with an intro plus DAME. All work lists every project.
 - Dame Terminal screenshots and clip are blurred in the files themselves. Blur any replacement before committing it.
 - `public/og.jpg` is a 1200x630 screenshot of the home page. Retake it when the hero changes.
 

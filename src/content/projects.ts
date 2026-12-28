@@ -691,3 +691,5 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const featuredProjects = projects.filter((project) => project.video || project.slug === "dame");

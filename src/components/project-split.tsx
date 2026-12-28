@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, BrandLinkIcon } from "@/components/icons";
 import { SHORT_LABEL } from "@/components/work";
-import { getMedia, isDownload, projects } from "@/content/projects";
+import { featuredProjects as projects, getMedia, isDownload } from "@/content/projects";
 
 const HEADER = 64;
 /** Where the preview pins. Matches `top` on .split-preview in globals.css. */
