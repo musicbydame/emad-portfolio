@@ -45,7 +45,7 @@ export function Work({
 
   const cover = (
     <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-      <span className="project-cover" data-project={project.slug}>
+      <span className="project-cover">
         <Image
           src={project.cover.img}
           alt={project.cover.alt}
@@ -57,6 +57,7 @@ export function Work({
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
           className="work-media-img"
+          style={{ objectPosition: project.cover.focus }}
         />
         {playing && (
           <video

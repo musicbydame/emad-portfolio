@@ -200,8 +200,7 @@ export function ProjectSplit({
             {projects.map((item, i) => (
               <div
                 key={item.slug}
-                className="split-layer brand"
-                data-project={item.slug}
+                className="split-layer"
                 data-place={i === index ? "current" : i < index ? "before" : "after"}
                 aria-hidden={i !== index}
               >
@@ -214,7 +213,8 @@ export function ProjectSplit({
                         alt={slide.alt}
                         fill
                         sizes="(min-width: 96rem) 80rem, (min-width: 48rem) 84vw, 94vw"
-                        className={slide.video ? "object-cover object-top" : "object-contain"}
+                        className="object-cover"
+                        style={{ objectPosition: slide.focus ?? "top" }}
                       />
                       {slide.video && i === index && clip === item.slug && (
                         <video

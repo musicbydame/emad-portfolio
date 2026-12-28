@@ -30,8 +30,10 @@ import stageBlue from "@media/music-by-dame/stage-blue.webp";
 import dig from "@media/phrasewax/dig.webp";
 import loop from "@media/phrasewax/loop.webp";
 import wax from "@media/phrasewax/wax.webp";
-import simmerGlass from "@media/simmer/glass.jpg";
-import simmerThread from "@media/simmer/thread.jpg";
+import simmerPanel from "@media/simmer/panel.webp";
+import simmerServers from "@media/simmer/servers.webp";
+import simmerSlowDown from "@media/simmer/slow-down.webp";
+import simmerThread from "@media/simmer/thread.webp";
 import pickupRecord from "@media/syncopate/pickup-record.webp";
 import pickupSend from "@media/syncopate/pickup-send.webp";
 import syncDark from "@media/syncopate/sync-dark.webp";
@@ -52,7 +54,14 @@ import dameTerminalPreview from "@media/dame-terminal/preview.webp";
 import dameMark from "@media/dame/mark.svg";
 import damePreview from "@media/dame/preview.webp";
 
-export type Shot = { img: StaticImageData; alt: string; name?: string; caption?: string };
+export type Shot = {
+  img: StaticImageData;
+  alt: string;
+  name?: string;
+  caption?: string;
+  /** Which part stays in view when a 16:9 frame crops the image, as a CSS object-position. Defaults to the top. */
+  focus?: string;
+};
 
 export const groups = ["Audio and music", "Operations and IT"] as const;
 
@@ -253,6 +262,7 @@ export const projects: Project[] = [
         shots: [
           {
             img: fxLanes,
+            focus: "left",
             name: "Multi-lane FX timeline",
             caption:
               "Video, synced master waveform, transcribed Whisper caption blocks, and three stacked effect lanes snapped directly to the beat grid.",
@@ -319,10 +329,10 @@ export const projects: Project[] = [
       img: dig,
       name: "Dig",
       caption:
-        "A 1976 disco cut with its tempo, key, and waveform. Filter by genre, decade, or key on the left, and see what’s up next below.",
-      alt: "Phrasewax dig view showing a 1976 disco cut with BPM, key, interactive waveform, genre/decade/key filter rail, and upcoming queue",
+        "Digging through soul, funk, and gospel from the 70s and 80s. This 1976 record has 819 views, and its tempo and key were measured on the Mac.",
+      alt: "Phrasewax playing All Our Joy by The New Commitment, 106 BPM in D major, with style and decade filters on the left and the next record below",
     },
-    note: "Record titles and artwork shown here are placeholder fixtures so third-party album art is not reproduced.",
+    note: "The screenshots show real records from the Phrasewax catalogue, with tempos and keys measured by the app; the intro video uses made-up ones. The saved clips and notes were set up for the screenshots. Artwork belongs to its owners.",
     facts: [
       ["Platform", "macOS, Apple silicon"],
       ["Pricing", "Free"],
@@ -339,15 +349,15 @@ export const projects: Project[] = [
             img: loop,
             name: "Beat-snapped loop selection",
             caption:
-              "Highlight eight bars directly on the analyzed waveform, fine-trim the start and end points, and drag the WAV straight into a DAW arrangement.",
-            alt: "Eight-bar loop selection highlighted on the Phrasewax waveform",
+              "Eight bars from a 1982 South Dakota gospel record, snapped to the beat and played at 128 BPM to match a house track. Drag WAV sends the loop to the DAW.",
+            alt: "An eight-bar loop selected on the waveform of a 1982 Reach Out Singers record, with playback set to 128 BPM",
           },
           {
             img: wax,
             name: "My Wax crate archive",
             caption:
-              "Every saved cut stays indexed locally in SQLite with its BPM, key, source URL, and sample-clearance notes so nothing gets lost months later.",
-            alt: "Saved sample cuts in My Wax displaying BPM, musical key, source links, and clearance notes",
+              "Each saved clip keeps its tempo, key, notes, and a link back to the exact second on YouTube.",
+            alt: "Saved clips in My Wax with cover art, tempo, key, source links, notes, and buttons to drag out the full WAV or the loop",
           },
         ],
       },
@@ -456,18 +466,18 @@ export const projects: Project[] = [
     intro:
       "A coding agent can look idle while eight test workers it started are busy. I built Simmer to trace that work back to the agent, project, or thread that started it. From the menu bar, you can see what’s running and decide which tasks to slow down, pause, or stop.",
     highlights: [
-      "Three gauges compare the agents’ share of CPU, memory, and GPU usage with the rest of the Mac.",
+      "Three levels show how much CPU, memory, and GPU each agent is using, next to the total for the whole Mac.",
       "A minute-by-minute CPU history helps trace spikes that ended before you opened the panel.",
       "Simmer flags processes that keep running after their original agent exits.",
     ],
     cover: {
-      img: simmerGlass,
+      img: simmerPanel,
       name: "Menu bar panel",
       caption:
-        "The panel in dark and light mode: CPU, memory, and GPU gauges, the last hour of activity, and threads ranked by usage.",
-      alt: "Simmer’s dark and light menu bar panels with resource gauges, an hour of CPU activity, and threads ranked by usage",
+        "Claude Code is running tests in the terminal. The panel shows how much of the Mac all agents are using, the last hour of activity, and which thread is responsible.",
+      alt: "Simmer’s menu bar panel open beside a terminal running Claude Code, with CPU, memory, and GPU levels, an hour of activity, and four threads ranked by usage",
     },
-    note: "Both panels show the same sample workload in light and dark mode.",
+    note: "The screenshots show the current app with a sample workload on a staged desktop. The video shows an earlier panel design.",
     facts: [
       ["Platform", "macOS 26 or later, Apple silicon"],
       firstOpen,
@@ -487,8 +497,26 @@ export const projects: Project[] = [
           {
             img: simmerThread,
             name: "Thread details",
-            alt: "An expanded reel-editor thread separates eight Vitest workers, Claude, and FFmpeg with controls for each",
-            caption: "An early panel design showing the individual processes behind one thread’s CPU usage.",
+            alt: "An expanded reel-editor thread separates eight Vitest workers, Claude, and FFmpeg, with a stop button for each",
+            caption: "One thread is using 41% of the CPU. Expanding it shows that almost all of that is eight Vitest workers.",
+          },
+        ],
+      },
+      {
+        title: "Keeping agents under control",
+        body: "When a thread’s background work has used a quarter of the Mac for ten minutes, Simmer offers to slow it down. It also shows which threads are waiting for an answer and what’s still running after a thread closes.",
+        shots: [
+          {
+            img: simmerSlowDown,
+            name: "Slow down",
+            alt: "Simmer’s light panel suggesting to slow down reel-editor, which has used 38% of the CPU for 14 minutes",
+            caption: "Tests have used 38% of the CPU for 14 minutes. Slowing them down leaves the agent at full speed.",
+          },
+          {
+            img: simmerServers,
+            name: "Waiting threads and local servers",
+            alt: "Claude Code asking for permission in a terminal beside Simmer’s panel, which marks that thread Needs you and lists leftover processes and local servers",
+            caption: "Claude is waiting for permission, so its thread says “Needs you” and the menu bar icon gets a dot. Leftover processes and local servers are listed below with their ports.",
           },
         ],
       },
@@ -586,6 +614,7 @@ export const projects: Project[] = [
     ],
     cover: {
       img: clubCrowd,
+      focus: "center",
       name: "Club set",
       caption:
         "Behind the decks at a packed Chicago club.",
@@ -610,12 +639,14 @@ export const projects: Project[] = [
         shots: [
           {
             img: spybar,
+            focus: "center",
             name: "Spybar",
             caption: "Behind the booth at Spybar in River North.",
             alt: "Dame with both arms raised behind the CDJs at Spybar",
           },
           {
             img: stageBlue,
+            focus: "center",
             name: "Warehouse floor",
             caption: "Facing a packed Chicago warehouse room bathed in blue stage lighting.",
             alt: "Dame behind the DJ booth facing a full warehouse crowd under electric blue light",
@@ -626,10 +657,10 @@ export const projects: Project[] = [
         title: "Selected discography",
         body: "Ten-plus releases since 2025 focused on heavy sub-bass weight, tight percussive grooves, and club-tested dynamics.",
         shots: [
-          { img: feelTheStatic, name: "Feel The Static", caption: "EP on Glitchd Records (2026).", alt: "Feel The Static EP artwork" },
-          { img: spine, name: "Spine", caption: "Single on Decypher Digital (2026).", alt: "Spine single artwork" },
-          { img: concentrate, name: "Concentrate", caption: "Single with L3XX on Divided Souls (2026).", alt: "Concentrate single artwork" },
-          { img: rebirth, name: "Rebirth", caption: "EP on Glitchd Records (2025).", alt: "Rebirth EP artwork" },
+          { img: feelTheStatic, focus: "center", name: "Feel The Static", caption: "EP on Glitchd Records (2026).", alt: "Feel The Static EP artwork" },
+          { img: spine, focus: "center", name: "Spine", caption: "Single on Decypher Digital (2026).", alt: "Spine single artwork" },
+          { img: concentrate, focus: "50% 60%", name: "Concentrate", caption: "Single with L3XX on Divided Souls (2026).", alt: "Concentrate single artwork" },
+          { img: rebirth, focus: "50% 37%", name: "Rebirth", caption: "EP on Glitchd Records (2025).", alt: "Rebirth EP artwork" },
         ],
       },
       {

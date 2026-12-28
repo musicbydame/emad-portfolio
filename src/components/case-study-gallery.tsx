@@ -114,25 +114,23 @@ export function CaseStudyGallery({
     <>
       {/* Hero Cover Frame */}
       <div className="rise mt-10 md:mt-12" style={{ "--i": 1 } as React.CSSProperties}>
-        <div className="media-plate p-2">
-          <ViewTransition name={`cover-${slug}`} share="morph" default="none">
-            <button
-              type="button"
-              onClick={(e) => openLightbox(0, e.currentTarget)}
-              aria-label="Inspect full-size cover image"
-              className="media-plate-inner block w-full cursor-zoom-in bg-bezel text-left"
-            >
-              <Image
-                src={cover.img}
-                alt={cover.alt}
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 82rem) 78rem, 96vw"
-                className="h-auto w-full"
-              />
-            </button>
-          </ViewTransition>
-        </div>
+        <ViewTransition name={`cover-${slug}`} share="morph" default="none">
+          <button
+            type="button"
+            onClick={(e) => openLightbox(0, e.currentTarget)}
+            aria-label="Inspect full-size cover image"
+            className="media-plate block w-full cursor-zoom-in text-left"
+          >
+            <Image
+              src={cover.img}
+              alt={cover.alt}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 82rem) 78rem, 96vw"
+              className="h-auto w-full"
+            />
+          </button>
+        </ViewTransition>
         {note ? <p className="mt-3 text-[0.875rem] text-muted">{note}</p> : null}
       </div>
 
@@ -208,21 +206,19 @@ export function CaseStudyGallery({
                       data-section-title={section.title}
                       className="scroll-mt-24"
                     >
-                      <div className="media-plate p-2">
-                        <button
-                          type="button"
-                          onClick={(e) => openLightbox(globalIdx, e.currentTarget)}
-                          aria-label={`Inspect ${shot.name ?? shot.alt} full size`}
-                          className="media-plate-inner block w-full cursor-zoom-in bg-bezel text-left"
-                        >
-                          <Image
-                            src={shot.img}
-                            alt={shot.alt}
-                            sizes="(min-width: 64rem) 56vw, 96vw"
-                            className="h-auto w-full"
-                          />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => openLightbox(globalIdx, e.currentTarget)}
+                        aria-label={`Inspect ${shot.name ?? shot.alt} full size`}
+                        className="media-plate block w-full cursor-zoom-in text-left"
+                      >
+                        <Image
+                          src={shot.img}
+                          alt={shot.alt}
+                          sizes="(min-width: 64rem) 56vw, 96vw"
+                          className="h-auto w-full"
+                        />
+                      </button>
 
                       {shot.caption || shot.name ? (
                         <figcaption className="mt-3.5 max-w-[62ch] px-1 text-[0.9375rem] leading-relaxed text-muted">
@@ -247,11 +243,11 @@ export function CaseStudyGallery({
           ref={dialogRef}
           onCancel={closeLightbox}
           aria-label="Image viewer"
-          className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-ink/90 open:flex p-4 sm:p-6 md:p-8"
+          className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-ink/90 py-4 open:flex"
           onClick={closeLightbox}
         >
           <div
-            className="mx-auto flex w-full max-w-[86rem] items-center justify-between gap-4 pb-4 text-surface"
+            className="mx-auto flex w-full max-w-[86rem] items-center justify-between gap-4 px-4 pb-4 text-surface"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-[0.875rem] font-medium text-surface/85 tabular-nums">
@@ -300,20 +296,21 @@ export function CaseStudyGallery({
           </div>
 
           <div
-            className="mx-auto flex min-h-0 flex-1 w-full max-w-[86rem] items-center justify-center"
+            key={lightboxIndex}
+            className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
               src={allShots[lightboxIndex].img}
               alt={allShots[lightboxIndex].alt}
-              sizes="95vw"
-              className="max-h-full w-auto rounded-card object-contain shadow-2xl"
+              sizes="100vw"
+              className="my-auto h-auto w-full shrink-0"
             />
           </div>
 
           {allShots[lightboxIndex].caption ? (
             <p
-              className="mx-auto mt-4 max-w-[66ch] text-center text-[0.9375rem] text-surface/85"
+              className="mx-auto mt-4 max-w-[66ch] px-4 text-center text-[0.9375rem] text-surface/85"
               onClick={(e) => e.stopPropagation()}
             >
               {allShots[lightboxIndex].caption}
