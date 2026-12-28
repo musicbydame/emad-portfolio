@@ -10,25 +10,10 @@ import {
   BrandLinkIcon,
   CloseIcon,
 } from "@/components/icons";
-import { WorkArchive } from "@/components/work-archive";
 import { ProjectIntro } from "@/components/project-intro";
-import { isDownload, projects, type Project, type Shot } from "@/content/projects";
-
-type Media = Shot & { label: string; video?: true };
-
-function getProjectShots(project: Project): Media[] {
-  const list: Media[] = [{ ...project.cover, label: "Overview" }];
-  if (project.video) list.unshift({ ...project.cover, label: "Intro video", video: true });
-  for (const section of project.sections) {
-    for (const shot of section.shots) {
-      list.push({
-        ...shot,
-        label: shot.name ?? section.title,
-      });
-    }
-  }
-  return list;
-}
+import { ProjectSplit } from "@/components/project-split";
+import { SHORT_LABEL } from "@/components/work";
+import { getMedia, isDownload, projects } from "@/content/projects";
 
 export function ProjectGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -42,7 +27,7 @@ export function ProjectGallery() {
   const selectedProject = selectedIndex >= 0 ? projects[selectedIndex] : null;
 
   const activeShots = useMemo(
-    () => (selectedProject ? getProjectShots(selectedProject) : []),
+    () => (selectedProject ? getMedia(selectedProject) : []),
     [selectedProject],
   );
 
@@ -53,10 +38,15 @@ export function ProjectGallery() {
 
   const safeShotIdx = shotIdx < activeShots.length ? shotIdx : 0;
 
-  const openModal = (slug: string, trigger: HTMLElement) => {
+  const shot = activeShots[safeShotIdx];
+
+  const stepShot = (delta: number) =>
+    setShotIdx((curr) => (curr + delta + activeShots.length) % activeShots.length);
+
+  const openModal = (slug: string, shot: number, trigger: HTMLElement) => {
     lastTriggerRef.current = trigger;
     setSelectedSlug(slug);
-    setShotIdx(0);
+    setShotIdx(shot);
   };
 
   const closeModal = () => {
@@ -98,8 +88,21 @@ export function ProjectGallery() {
 
   return (
     <>
-      <section id="work" aria-labelledby="gallery-heading" className="shell scroll-mt-24 md:mt-4">
-        <WorkArchive onPreview={openModal} />
+      <section id="work" aria-labelledby="gallery-heading" className="mx-auto w-full max-w-[96rem] scroll-mt-24 px-(--gutter) md:mt-4">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <h2 id="gallery-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Selected work
+          </h2>
+          <Link
+            href="/work"
+            transitionTypes={["nav-forward"]}
+            className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-muted transition-colors duration-(--dur-fast) hover:text-accent-ink"
+          >
+            All work
+            <ArrowRightIcon className="size-4" />
+          </Link>
+        </div>
+        <ProjectSplit onPreview={openModal} paused={selectedProject !== null} />
       </section>
 
       {selectedProject ? (
@@ -111,205 +114,90 @@ export function ProjectGallery() {
           onCancel={closeModal}
         >
           <div
-            className="animate-modal flex max-h-[92dvh] w-full max-w-[76rem] flex-col overflow-hidden rounded-panel border border-line-strong bg-surface shadow-2xl"
+            className="preview-panel animate-modal flex max-h-full flex-col overflow-y-auto rounded-panel bg-surface shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Pop-Up Header with In-Modal Project Switcher */}
-            <div className="flex items-center justify-between gap-4 border-b border-line px-3 py-3 sm:px-6">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    aria-label="Previous project"
-                    onClick={() => stepProject(-1)}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
-                  >
-                    <ArrowLeftIcon className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next project"
-                    onClick={() => stepProject(1)}
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
-                  >
-                    <ArrowRightIcon className="size-4" />
-                  </button>
-                </div>
-
-                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <h3
-                    id="modal-project-title"
-                    className="truncate font-display text-[1.3rem] leading-tight font-extrabold tracking-[-0.025em] text-ink sm:text-[1.55rem]"
-                  >
-                    {selectedProject.title}
-                  </h3>
-                  <span className="hidden text-[0.875rem] font-medium text-accent-ink sm:inline">
-                    {selectedProject.role}
-                  </span>
-                </div>
+            <div className="flex items-center gap-3 p-3 sm:px-4">
+              <span
+                className="brand grid size-11 shrink-0 place-items-center rounded-lg ring-1 ring-line ring-inset"
+                data-project={selectedProject.slug}
+              >
+                <Image src={selectedProject.mark} alt="" className="size-6" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 id="modal-project-title" className="truncate font-display text-xl leading-tight font-bold tracking-tight">
+                  {selectedProject.title}
+                </h3>
+                <p className="truncate text-sm text-muted">
+                  {SHORT_LABEL[selectedProject.slug] ?? selectedProject.role}
+                </p>
               </div>
-
-              <div className="flex shrink-0 items-center gap-3">
-                <span className="hidden text-[0.8125rem] font-medium text-muted tabular-nums md:inline">
-                  {selectedIndex + 1} / {projects.length}
-                </span>
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  aria-label="Close pop-up"
-                  onClick={closeModal}
-                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
-                >
-                  <CloseIcon className="size-4.5" />
-                </button>
-              </div>
+              <button type="button" aria-label="Previous project" onClick={() => stepProject(-1)} className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink max-sm:hidden">
+                <ArrowLeftIcon className="size-4" />
+              </button>
+              <button type="button" aria-label="Next project" onClick={() => stepProject(1)} className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink max-sm:hidden">
+                <ArrowRightIcon className="size-4" />
+              </button>
+              <button ref={closeBtnRef} type="button" aria-label="Close preview" onClick={closeModal} className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink">
+                <CloseIcon className="size-4.5" />
+              </button>
             </div>
 
-            {/* Pop-Up Body */}
-            <div key={selectedProject.slug} className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12 lg:overflow-hidden">
-              <div className="flex min-w-0 flex-col border-b border-line bg-canvas/75 p-4 sm:p-6 lg:col-span-7 lg:overflow-y-auto lg:border-r lg:border-b-0">
-                <div className="relative aspect-video shrink-0 overflow-hidden rounded-card border border-line bg-bezel shadow-(--shadow-card)">
-                  {activeShots[safeShotIdx].video ? (
-                    <ProjectIntro
-                      slug={selectedProject.slug}
-                      title={selectedProject.title}
-                      poster={selectedProject.cover.img.src}
-                    />
-                  ) : (
-                    <Image
-                      key={`${selectedProject.slug}-${safeShotIdx}`}
-                      src={activeShots[safeShotIdx].img}
-                      alt={activeShots[safeShotIdx].alt}
-                      fill
-                      sizes="(min-width: 64rem) 50vw, 94vw"
-                      className="object-contain"
-                    />
-                  )}
-                </div>
+            <div className="brand relative aspect-video w-full shrink-0 overflow-hidden" data-project={selectedProject.slug}>
+              {shot.video ? (
+                <ProjectIntro
+                  key={selectedProject.slug}
+                  slug={selectedProject.slug}
+                  title={selectedProject.title}
+                  poster={selectedProject.preview.src}
+                  src={selectedProject.video ? undefined : `/media/${selectedProject.slug}/preview.mp4`}
+                />
+              ) : (
+                <Image
+                  key={`${selectedProject.slug}-${safeShotIdx}`}
+                  src={shot.img}
+                  alt={shot.alt}
+                  fill
+                  sizes="(min-width: 76rem) 76rem, 96vw"
+                  className="object-contain"
+                />
+              )}
+            </div>
 
-                {/* Active Screen Info + Arrows */}
-                <div className="mt-4 flex items-start justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="text-[0.9rem] font-semibold text-ink">
-                      {activeShots[safeShotIdx].label}
-                      <span className="ml-2 font-normal text-muted tabular-nums">
-                        {safeShotIdx + 1} / {activeShots.length}
+            <div className="flex items-center gap-2 border-b border-line p-3 sm:px-4">
+              <div className="no-scrollbar -m-1 flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
+                {activeShots.map((item, idx) => (
+                  <button
+                    key={`${item.label}-${idx}`}
+                    type="button"
+                    aria-label={item.label}
+                    aria-pressed={idx === safeShotIdx}
+                    title={item.label}
+                    onClick={() => setShotIdx(idx)}
+                    className="relative h-11 w-[4.5rem] shrink-0 cursor-pointer overflow-hidden rounded-md opacity-60 transition-opacity duration-(--dur-fast) hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-accent aria-pressed:ring-offset-1"
+                  >
+                    <Image src={item.img} alt="" fill sizes="72px" className="object-cover object-top" />
+                    {item.video && (
+                      <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-midnight/45 text-sm text-surface">
+                        ▶
                       </span>
-                    </p>
-                    {activeShots[safeShotIdx].caption ? (
-                      <p className="mt-1 text-[0.875rem] leading-relaxed text-muted">
-                        {activeShots[safeShotIdx].caption}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  {activeShots.length > 1 ? (
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <button
-                        type="button"
-                        aria-label="Previous media"
-                        onClick={() =>
-                          setShotIdx(
-                            (curr) => (curr - 1 + activeShots.length) % activeShots.length,
-                          )
-                        }
-                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
-                      >
-                        <ArrowLeftIcon className="size-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next media"
-                        onClick={() =>
-                          setShotIdx((curr) => (curr + 1) % activeShots.length)
-                        }
-                        className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
-                      >
-                        <ArrowRightIcon className="size-4" />
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* Media thumbnails */}
-                {activeShots.length > 1 ? (
-                  <div className="no-scrollbar mt-4 flex gap-2.5 overflow-x-auto pb-1">
-                    {activeShots.map((shot, idx) => {
-                      const active = idx === safeShotIdx;
-                      return (
-                        <button
-                          key={`${shot.label}-${idx}`}
-                          aria-pressed={active}
-                          type="button"
-                          onClick={() => setShotIdx(idx)}
-                          className={`group flex w-28 shrink-0 cursor-pointer flex-col overflow-hidden rounded-lg border text-left transition-colors duration-(--dur-fast) ${
-                            active
-                              ? "border-accent bg-surface ring-1 ring-accent/30"
-                              : "border-line bg-surface/80 opacity-75 hover:border-line-strong hover:opacity-100"
-                          }`}
-                        >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-bezel">
-                            <Image
-                              src={shot.img}
-                              alt=""
-                              fill
-                              sizes="120px"
-                              className="object-cover object-top"
-                            />
-                            {shot.video && (
-                              <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-midnight/60 text-xl text-surface">
-                                ▶
-                              </span>
-                            )}
-                          </div>
-                          <span
-                            className={`truncate px-2 py-1 text-[0.75rem] font-medium ${
-                              active ? "text-accent-ink" : "text-muted"
-                            }`}
-                          >
-                            {shot.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : null}
+                    )}
+                  </button>
+                ))}
               </div>
+              <button type="button" aria-label="Previous media" onClick={() => stepShot(-1)} className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink">
+                <ArrowLeftIcon className="size-4" />
+              </button>
+              <button type="button" aria-label="Next media" onClick={() => stepShot(1)} className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink">
+                <ArrowRightIcon className="size-4" />
+              </button>
+            </div>
 
-              {/* Right 5 cols: Clear Technical Details & Pinned Action Bar */}
-              <div className="flex min-h-0 flex-col lg:col-span-5">
-                <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">
-                  <p className="text-[0.925rem] leading-[1.6] text-ink/90">
-                    {selectedProject.intro}
-                  </p>
-
-                  <ul className="mt-4 space-y-2 border-t border-line pt-4 text-[0.85rem] leading-[1.5] text-muted">
-                    {selectedProject.highlights.map((item) => (
-                      <li key={item} className="flex gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 size-1.5 shrink-0 rounded-xs bg-accent"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <dl className="mt-4 grid grid-cols-2 gap-3.5 border-t border-line pt-4">
-                    {selectedProject.facts.map(([term, detail]) => (
-                      <div key={term}>
-                        <dt className="text-[0.75rem] font-semibold text-accent-ink">
-                          {term}
-                        </dt>
-                        <dd className="mt-0.5 text-[0.8125rem] leading-snug text-ink/90">
-                          {detail}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-4 sm:px-6">
+            <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+              <p className="max-w-[58ch] text-[0.9375rem] leading-normal text-muted">
+                <span className="font-semibold text-ink">{shot.label}.</span> {shot.text}
+              </p>
+                <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap">
                   <Link
                     href={`/work/${selectedProject.slug}`}
                     transitionTypes={["nav-forward"]}
@@ -353,7 +241,6 @@ export function ProjectGallery() {
                     </ul>
                   ) : null}
                 </div>
-              </div>
             </div>
           </div>
         </dialog>

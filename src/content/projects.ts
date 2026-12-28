@@ -37,6 +37,20 @@ import pickupSend from "@media/syncopate/pickup-send.webp";
 import syncDark from "@media/syncopate/sync-dark.webp";
 import syncLight from "@media/syncopate/sync-light.webp";
 import fxLanes from "@media/syncopate/timeline-fx-lanes.webp";
+import chainedUpMark from "@media/chained-up-audio/mark.svg";
+import chainedUpPreview from "@media/chained-up-audio/preview.webp";
+import syncopateMark from "@media/syncopate/mark.svg";
+import syncopatePreview from "@media/syncopate/preview.webp";
+import phrasewaxMark from "@media/phrasewax/mark.svg";
+import phrasewaxPreview from "@media/phrasewax/preview.webp";
+import kenningMark from "@media/kenning/mark.svg";
+import kenningPreview from "@media/kenning/preview.webp";
+import simmerMark from "@media/simmer/mark.svg";
+import simmerPreview from "@media/simmer/preview.webp";
+import dameTerminalMark from "@media/dame-terminal/mark.svg";
+import dameTerminalPreview from "@media/dame-terminal/preview.webp";
+import dameMark from "@media/dame/mark.svg";
+import damePreview from "@media/dame/preview.webp";
 
 export type Shot = { img: StaticImageData; alt: string; name?: string; caption?: string };
 
@@ -55,6 +69,10 @@ export type Project = {
   intro: string;
   /** Concrete engineering & product highlights shown in gallery detail view. */
   highlights: string[];
+  /** The logo without its app-icon background, for use on the brand colors in globals.css. */
+  mark: StaticImageData;
+  /** 16:9 still for the home page. Every project also needs public/media/<slug>/preview.mp4 to play over it. */
+  preview: StaticImageData;
   cover: Shot;
   /** Set when public/media/<slug>/intro.mp4 exists. */
   video?: true;
@@ -65,6 +83,17 @@ export type Project = {
   links: { label: string; href: string }[];
   sections: { title: string; body: string; shots: Shot[] }[];
 };
+
+/** The video and every screenshot, each with the text to show under it. */
+export type Media = Shot & { label: string; text: string; video?: true };
+
+export function getMedia(project: Project): Media[] {
+  const shots = [project.cover, ...project.sections.flatMap((section) => section.shots)];
+  return [
+    { img: project.preview, alt: "", label: "Overview", text: project.spotlight, video: true },
+    ...shots.map((shot) => ({ ...shot, label: shot.name ?? project.title, text: shot.caption ?? "" })),
+  ];
+}
 
 /** Links that download a file from this site instead of opening another one. */
 export const isDownload = (href: string) => href.startsWith("/download/");
@@ -77,6 +106,8 @@ const firstOpen: [string, string] = [
 export const projects: Project[] = [
   {
     slug: "chained-up-audio",
+    mark: chainedUpMark,
+    preview: chainedUpPreview,
     title: "Chained Up Audio",
     video: true,
     group: "Audio and music",
@@ -96,6 +127,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: hub,
+      name: "Audio Hub",
+      caption:
+        "Install and update all seven plug-ins from one Mac app. Velvet is selected here, with its formats, version, and a live preview.",
       alt: "Chained Up Audio Hub with Velvet selected: installation details, AU/VST3 formats, live spectrum preview, and the full plug-in roster below",
     },
     facts: [
@@ -175,6 +209,8 @@ export const projects: Project[] = [
   },
   {
     slug: "syncopate",
+    mark: syncopateMark,
+    preview: syncopatePreview,
     title: "Syncopate",
     video: true,
     group: "Audio and music",
@@ -194,6 +230,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: syncDark,
+      name: "Editor",
+      caption:
+        "Clips wait on the left, the 9:16 preview shows captions as you edit, and effects stack on the timeline below. Sync controls sit on the right.",
       alt: "Syncopate dark mode interface showing clip queue, vertical preview with captions, sub-millisecond audio sync controls, and stacked FX timeline",
     },
     facts: [
@@ -257,6 +296,8 @@ export const projects: Project[] = [
   },
   {
     slug: "phrasewax",
+    mark: phrasewaxMark,
+    preview: phrasewaxPreview,
     title: "Phrasewax",
     video: true,
     group: "Audio and music",
@@ -276,6 +317,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: dig,
+      name: "Dig",
+      caption:
+        "A 1976 disco cut with its tempo, key, and waveform. Filter by genre, decade, or key on the left, and see what’s up next below.",
       alt: "Phrasewax dig view showing a 1976 disco cut with BPM, key, interactive waveform, genre/decade/key filter rail, and upcoming queue",
     },
     note: "Record titles and artwork shown here are placeholder fixtures so third-party album art is not reproduced.",
@@ -311,6 +355,8 @@ export const projects: Project[] = [
   },
   {
     slug: "kenning",
+    mark: kenningMark,
+    preview: kenningPreview,
     title: "Kenning",
     video: true,
     group: "Operations and IT",
@@ -330,6 +376,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: practice,
+      name: "Practice",
+      caption:
+        "A hands-on Security+ question: set up DMZ firewall rules by choosing what each row allows or denies.",
       alt: "Kenning Practice screen showing a hands-on Security+ DMZ firewall rule PBQ with interactive allow/deny rows and question queue",
     },
     facts: [
@@ -393,6 +442,8 @@ export const projects: Project[] = [
   },
   {
     slug: "simmer",
+    mark: simmerMark,
+    preview: simmerPreview,
     title: "Simmer",
     video: true,
     group: "Operations and IT",
@@ -411,6 +462,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: simmerGlass,
+      name: "Menu bar panel",
+      caption:
+        "The panel in dark and light mode: CPU, memory, and GPU gauges, the last hour of activity, and threads ranked by usage.",
       alt: "Simmer’s dark and light menu bar panels with resource gauges, an hour of CPU activity, and threads ranked by usage",
     },
     note: "Both panels show the same sample workload in light and dark mode.",
@@ -442,6 +496,8 @@ export const projects: Project[] = [
   },
   {
     slug: "dame-terminal",
+    mark: dameTerminalMark,
+    preview: dameTerminalPreview,
     title: "Dame Terminal",
     group: "Operations and IT",
     year: "2026",
@@ -460,6 +516,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: dtHome,
+      name: "Home",
+      caption:
+        "Today’s focus, key music and social numbers, the weekly checklist, and the to-do list on one screen. Private figures are blurred.",
       alt: "Dame Terminal home dashboard showing Today's Focus, four key music/social metrics, weekly checklist, and live to-do list",
     },
     note: "Private revenue, tasks, and booking figures are blurred because this dashboard runs on live personal data.",
@@ -507,6 +566,8 @@ export const projects: Project[] = [
   },
   {
     slug: "dame",
+    mark: dameMark,
+    preview: damePreview,
     title: "DAME",
     group: "Audio and music",
     year: "2024–present",
@@ -525,6 +586,9 @@ export const projects: Project[] = [
     ],
     cover: {
       img: clubCrowd,
+      name: "Club set",
+      caption:
+        "Behind the decks at a packed Chicago club.",
       alt: "Dame behind the DJ decks with arm raised in a packed Chicago club lit in purple",
     },
     facts: [

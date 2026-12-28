@@ -6,10 +6,12 @@ export function ProjectIntro({
   slug,
   title,
   poster,
+  src = `/media/${slug}/intro.mp4`,
 }: {
   slug: string;
   title: string;
   poster: string;
+  src?: string;
 }) {
   const player = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
@@ -42,7 +44,7 @@ export function ProjectIntro({
     <video
       ref={player}
       aria-label={`${title} introduction`}
-      src={`/media/${slug}/intro.mp4`}
+      src={src}
       poster={poster}
       controls
       muted

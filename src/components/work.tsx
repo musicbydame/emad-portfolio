@@ -6,7 +6,7 @@ import { useRef, useState, ViewTransition, type PointerEvent } from "react";
 import { ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
 import { isDownload, type Project } from "@/content/projects";
 
-const SHORT_LABEL: Record<string, string> = {
+export const SHORT_LABEL: Record<string, string> = {
   "chained-up-audio": "Audio plug-in suite",
   syncopate: "Mac reel editor",
   phrasewax: "Sample digger",
@@ -20,12 +20,10 @@ export function Work({
   project,
   eager,
   wide = false,
-  onPreview,
 }: {
   project: Project;
   eager: boolean;
   wide?: boolean;
-  onPreview?: (slug: string, trigger: HTMLElement) => void;
 }) {
   const [playing, setPlaying] = useState(false);
   const hoverTimer = useRef<number>(undefined);
@@ -78,19 +76,6 @@ export function Work({
     </ViewTransition>
   );
 
-  const media = onPreview ? (
-    <button
-      type="button"
-      className="relative z-10 block w-full cursor-zoom-in rounded-card"
-      aria-label={`Preview ${project.title}`}
-      onClick={(e) => onPreview(project.slug, e.currentTarget)}
-    >
-      {cover}
-    </button>
-  ) : (
-    cover
-  );
-
   const externalLinks = project.links.length > 0 && (
     <ul
       aria-label={`${project.title} links`}
@@ -115,7 +100,7 @@ export function Work({
   if (wide) {
     return (
       <article {...hoverVideo} className="relative md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8 md:rounded-panel md:border md:border-line md:bg-surface md:p-5 md:shadow-(--shadow-card) md:transition-colors md:duration-(--dur-fast) md:hover:border-accent/45">
-        <div>{media}</div>
+        <div>{cover}</div>
         <div className="mt-4 md:mt-0 md:pr-3">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -136,7 +121,7 @@ export function Work({
             <span className="pt-1 text-sm whitespace-nowrap text-muted tabular-nums">{project.year}</span>
           </div>
           <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
-            {onPreview ? project.spotlight : project.summary}
+            {project.summary}
           </p>
           <p className="mt-3 text-sm font-medium text-ink/75">{project.stack}</p>
           {externalLinks}
@@ -147,7 +132,7 @@ export function Work({
 
   return (
     <article {...hoverVideo} className="relative">
-      {media}
+      {cover}
       <div className="mt-4 flex items-center justify-between gap-4">
         <div>
           <h3 className="font-display text-2xl leading-tight font-bold tracking-tight">
@@ -166,12 +151,11 @@ export function Work({
       </div>
       <div className="project-detail">
         <div>
-          <p className={onPreview ? undefined : "hidden"}>{project.spotlight}</p>
-          <p className="mt-2 text-sm font-medium">{project.stack}</p>
+          <p className="text-sm font-medium">{project.stack}</p>
         </div>
       </div>
-      {!onPreview && <p className="mt-3 max-w-[56ch] text-muted">{project.summary}</p>}
-      {!onPreview && externalLinks}
+      <p className="mt-3 max-w-[56ch] text-muted">{project.summary}</p>
+      {externalLinks}
     </article>
   );
 }
