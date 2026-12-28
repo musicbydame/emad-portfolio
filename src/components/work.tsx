@@ -175,32 +175,3 @@ export function Work({
     </article>
   );
 }
-
-export function WorkIndex({ items }: { items: Project[] }) {
-  return (
-    <div className="index-list divide-y divide-line border-y border-line">
-      {items.map((project) => (
-        <Link
-          key={project.slug}
-          href={`/work/${project.slug}`}
-          transitionTypes={["nav-forward"]}
-          className="index-row group grid min-h-14 grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 px-2 py-4 transition-colors hover:bg-surface sm:grid-cols-[minmax(11rem,1.2fr)_minmax(10rem,1.2fr)_minmax(9rem,1fr)_auto]"
-        >
-          <span className="font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink transition-colors duration-(--dur-fast) group-hover:text-accent-ink">
-            {project.title}
-          </span>
-          <span className="hidden text-[0.9375rem] text-muted sm:block">
-            {project.role}
-          </span>
-          <span className="hidden text-[0.875rem] text-muted/85 md:block">
-            {project.stack}
-          </span>
-          <span className="inline-flex items-center justify-end gap-2 text-[0.8125rem] font-medium text-muted">
-            <span className="whitespace-nowrap tabular-nums">{project.year}</span>
-            <ArrowUpRightIcon className="size-4 text-muted/65 transition-transform duration-(--dur-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink" />
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}

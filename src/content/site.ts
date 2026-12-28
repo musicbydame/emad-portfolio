@@ -14,30 +14,3 @@ export const site = {
   description:
     "Emad Ahang is a Chicago software engineer and music producer pursuing a career in IT. Studying for CompTIA A+ and co-producer of Kenning with Bo Hubbard.",
 } as const;
-
-export const capabilities = [
-  {
-    area: "Audio DSP and plug-ins",
-    detail:
-      "Real-time mixing and writing tools built for club low end: dynamic resonance suppression, phase alignment, transient shaping, and tempo warping.",
-    tools: ["C++17", "JUCE", "AU / VST3", "DSP"],
-  },
-  {
-    area: "Native macOS and desktop",
-    detail:
-      "Fast local-first desktop apps with media timelines, Whisper transcription, sample digging, and private operational dashboards.",
-    tools: ["Swift 6", "SwiftUI", "Rust", "Tauri 2", "SQLite"],
-  },
-  {
-    area: "Web and automation",
-    detail:
-      "Artist platforms, product storefronts, and workflow pipelines connecting calendars, analytics, Gmail, and MCP servers.",
-    tools: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "MCP"],
-  },
-  {
-    area: "Music and IT training",
-    detail:
-      "Tech house production, mixing, mastering, and Chicago club sets as Dame, alongside hands-on IT certification training.",
-    tools: ["Ableton Live", "Mixing & Mastering", "CompTIA A+", "Security+", "Network+"],
-  },
-] as const;
