@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, ViewTransition, type PointerEvent } from "react";
 import { ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
-import type { Project } from "@/content/projects";
+import { isDownload, type Project } from "@/content/projects";
 
 const SHORT_LABEL: Record<string, string> = {
   "chained-up-audio": "Audio plug-in suite",
@@ -100,7 +100,7 @@ export function Work({
         <li key={link.href}>
           <a
             href={link.href}
-            target="_blank"
+            target={isDownload(link.href) ? undefined : "_blank"}
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-line bg-canvas px-3 text-sm font-medium text-muted transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/45 hover:bg-accent-soft/70 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
           >

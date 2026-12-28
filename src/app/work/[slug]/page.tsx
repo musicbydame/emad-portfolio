@@ -5,7 +5,7 @@ import { CaseStudyGallery } from "@/components/case-study-gallery";
 import { ProjectIntro } from "@/components/project-intro";
 import { Header } from "@/components/chrome";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
-import { projects } from "@/content/projects";
+import { isDownload, projects } from "@/content/projects";
 
 export const dynamicParams = false;
 
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                     <li key={l.href}>
                       <a
                         href={l.href}
-                        target="_blank"
+                        target={isDownload(l.href) ? undefined : "_blank"}
                         rel="noopener noreferrer"
                         className={
                           i === 0
@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                       >
                         <BrandLinkIcon href={l.href} className="size-4" />
                         {l.label}
-                        <ArrowUpRightIcon className="size-3.5 opacity-75" />
+                        {!isDownload(l.href) && <ArrowUpRightIcon className="size-3.5 opacity-75" />}
                       </a>
                     </li>
                   ))}

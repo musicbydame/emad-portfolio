@@ -66,6 +66,14 @@ export type Project = {
   sections: { title: string; body: string; shots: Shot[] }[];
 };
 
+/** Links that download a file from this site instead of opening another one. */
+export const isDownload = (href: string) => href.startsWith("/download/");
+
+const firstOpen: [string, string] = [
+  "First open",
+  "macOS blocks it once. Open System Settings → Privacy & Security and click Open Anyway.",
+];
+
 export const projects: Project[] = [
   {
     slug: "chained-up-audio",
@@ -93,11 +101,12 @@ export const projects: Project[] = [
     facts: [
       ["Formats", "AU and VST3 (macOS universal)"],
       ["Platform", "macOS, Apple silicon Hub installer"],
+      firstOpen,
       ["Pricing", "Free with lifetime key requested inside the Hub"],
       ["Architecture", "C++17 & JUCE DSP core, Tauri + React desktop Hub"],
     ],
     links: [
-      { label: "Download the Hub", href: "https://github.com/musicbydame/chained-up-audio-plugins/releases/latest" },
+      { label: "Download the Hub", href: "/download/chained-up-audio" },
       { label: "Source on GitHub", href: "https://github.com/musicbydame/chained-up-audio-plugins" },
     ],
     sections: [
@@ -190,11 +199,12 @@ export const projects: Project[] = [
     facts: [
       ["Components", "Native macOS editor + Pickup VST3/AU DAW recorder"],
       ["Platform", "macOS 15+, Apple silicon"],
+      firstOpen,
       ["Pricing", "Free"],
       ["Stack", "Swift 6, SwiftUI, AVFoundation, on-device Whisper"],
     ],
     links: [
-      { label: "Download for Mac", href: "https://github.com/musicbydame/syncopate/releases/latest" },
+      { label: "Download for Mac", href: "/download/syncopate" },
       { label: "Read more on GitHub", href: "https://github.com/musicbydame/syncopate" },
     ],
     sections: [
@@ -329,7 +339,8 @@ export const projects: Project[] = [
       ["Stack", "Tauri 2, React 19, TypeScript, SQLite"],
     ],
     links: [
-      { label: "Download Kenning", href: "https://github.com/bubb4rd/kenning/releases/latest" },
+      { label: "Download for Mac", href: "/download/kenning-mac" },
+      { label: "Download for Windows", href: "/download/kenning-windows" },
       { label: "Source on GitHub", href: "https://github.com/bubb4rd/kenning" },
       { label: "Bo Hubbard’s website", href: "https://bohubbard.xyz" },
     ],
@@ -405,12 +416,13 @@ export const projects: Project[] = [
     note: "Both panels show the same sample workload in light and dark mode.",
     facts: [
       ["Platform", "macOS 26 or later, Apple silicon"],
+      firstOpen,
       ["Interface", "SwiftUI and AppKit"],
       ["History", "Last 60 minutes, held in memory"],
       ["Sampling", "Every 2 seconds while open, every 10 seconds while closed"],
     ],
     links: [
-      { label: "Download for Mac", href: "https://github.com/musicbydame/simmer/releases/latest/download/Simmer.zip" },
+      { label: "Download for Mac", href: "/download/simmer" },
       { label: "Read more on GitHub", href: "https://github.com/musicbydame/simmer" },
     ],
     sections: [

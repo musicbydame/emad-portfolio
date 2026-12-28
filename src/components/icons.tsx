@@ -123,7 +123,16 @@ export function GlobeIcon(props: IconProps) {
   );
 }
 
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M10 3.5v9m-3.5-3.5 3.5 3.5 3.5-3.5M4 16.5h12" />
+    </svg>
+  );
+}
+
 export function BrandLinkIcon({ href, ...props }: IconProps & { href: string }) {
+  if (href.startsWith("/download/")) return <DownloadIcon {...props} />;
   if (href.includes("github.com")) return <GitHubIcon {...props} />;
   if (href.includes("linkedin.com")) return <LinkedInIcon {...props} />;
   if (href.includes("instagram.com")) return <InstagramIcon {...props} />;

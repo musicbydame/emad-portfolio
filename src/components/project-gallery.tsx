@@ -12,7 +12,7 @@ import {
 } from "@/components/icons";
 import { WorkArchive } from "@/components/work-archive";
 import { ProjectIntro } from "@/components/project-intro";
-import { projects, type Project, type Shot } from "@/content/projects";
+import { isDownload, projects, type Project, type Shot } from "@/content/projects";
 
 type Media = Shot & { label: string; video?: true };
 
@@ -45,6 +45,11 @@ export function ProjectGallery() {
     () => (selectedProject ? getProjectShots(selectedProject) : []),
     [selectedProject],
   );
+
+  // Every download keeps its label; the rest shrink to icons after the first link.
+  const links = selectedProject?.links ?? [];
+  const labelledLinks = links.filter((link, i) => i === 0 || isDownload(link.href));
+  const iconLinks = links.filter((link) => !labelledLinks.includes(link));
 
   const safeShotIdx = shotIdx < activeShots.length ? shotIdx : 0;
 
@@ -315,22 +320,23 @@ export function ProjectGallery() {
                     <ArrowRightIcon className="size-4" />
                   </Link>
 
-                  {selectedProject.links[0] ? (
+                  {labelledLinks.map((link) => (
                     <a
-                      href={selectedProject.links[0].href}
-                      target="_blank"
+                      key={link.href}
+                      href={link.href}
+                      target={isDownload(link.href) ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/60 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
                     >
-                      <BrandLinkIcon href={selectedProject.links[0].href} className="size-4" />
-                      {selectedProject.links[0].label}
-                      <ArrowUpRightIcon className="size-3.5 opacity-70" />
+                      <BrandLinkIcon href={link.href} className="size-4" />
+                      {link.label}
+                      {!isDownload(link.href) && <ArrowUpRightIcon className="size-3.5 opacity-70" />}
                     </a>
-                  ) : null}
+                  ))}
 
-                  {selectedProject.links.length > 1 ? (
+                  {iconLinks.length > 0 ? (
                     <ul aria-label={`${selectedProject.title} links`} className="flex flex-wrap items-center gap-1.5">
-                      {selectedProject.links.slice(1).map((link) => (
+                      {iconLinks.map((link) => (
                         <li key={link.href}>
                           <a
                             href={link.href}
