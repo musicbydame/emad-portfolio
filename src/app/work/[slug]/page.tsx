@@ -29,6 +29,30 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
 
+  const { download } = p;
+  const actions = (
+    <ul className={`flex flex-wrap items-center gap-2.5 ${download ? "my-5" : "lg:col-span-5 lg:justify-end"}`}>
+      {p.links.map((l, i) => (
+        <li key={l.href}>
+          <a
+            href={l.href}
+            target={isDownload(l.href) ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className={
+              i === 0
+                ? "inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 text-[0.9375rem] font-medium text-surface transition-[background-color,transform] duration-(--dur-fast) hover:bg-accent-hover motion-safe:hover:-translate-y-0.5 active:translate-y-0"
+                : "inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink shadow-[0_1px_2px_rgb(14_19_31/0.04)] transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/65 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
+            }
+          >
+            <BrandLinkIcon href={l.href} className="size-4" />
+            {l.label}
+            {!isDownload(l.href) && <ArrowUpRightIcon className="size-3.5 opacity-75" />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
       <Header />
@@ -75,29 +99,38 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 </p>
               </div>
 
-              {p.links.length > 0 ? (
-                <ul className="flex flex-wrap items-center gap-2.5 lg:col-span-5 lg:justify-end">
-                  {p.links.map((l, i) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        target={isDownload(l.href) ? undefined : "_blank"}
-                        rel="noopener noreferrer"
-                        className={
-                          i === 0
-                            ? "inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 text-[0.9375rem] font-medium text-surface transition-[background-color,transform] duration-(--dur-fast) hover:bg-accent-hover motion-safe:hover:-translate-y-0.5 active:translate-y-0"
-                            : "inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink shadow-[0_1px_2px_rgb(14_19_31/0.04)] transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/65 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
-                        }
-                      >
-                        <BrandLinkIcon href={l.href} className="size-4" />
-                        {l.label}
-                        {!isDownload(l.href) && <ArrowUpRightIcon className="size-3.5 opacity-75" />}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              {!download && p.links.length > 0 && actions}
             </div>
+
+            {download && (
+              <section
+                id="download"
+                aria-labelledby="download-title"
+                className="mt-8 grid scroll-mt-20 gap-8 rounded-panel border border-line bg-surface p-5 text-muted sm:p-8 lg:grid-cols-2 lg:gap-12"
+              >
+                <div>
+                  <h2 id="download-title" className="text-3xl font-bold tracking-tight">
+                    Download {download.app}
+                  </h2>
+                  <p className="mt-2">Latest version (ZIP). {download.details}</p>
+                  {actions}
+                  <p>{download.note}</p>
+                  <p className="mt-4"><strong className="text-ink">Updated often.</strong> {download.updates}</p>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold tracking-tight">This is an unsigned macOS app</h3>
+                  <p className="mt-2">Apple hasn’t signed or checked it, so your Mac may block it the first time. Only continue if you trust the download.</p>
+                  <ol className="my-4 list-decimal space-y-2 pl-5 marker:font-semibold marker:text-accent-ink [&_strong]:text-ink">
+                    <li>Unzip the download and drag <strong>{download.app}</strong> into your <strong>Applications</strong> folder.</li>
+                    <li>Open it. If macOS says it can’t verify the app, click <strong>Done</strong>. Choosing <strong>Move to Trash</strong> removes the app.</li>
+                    <li>Open <strong>System Settings</strong>, click <strong>Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>.</li>
+                    <li>Next to the message about {download.app}, click <strong>Open Anyway</strong>.</li>
+                    <li>Confirm that you want to open it, and enter your Mac password if asked.</li>
+                  </ol>
+                  <p className="text-sm">No Open Anyway button? Try to open the app again, then go straight back to Privacy &amp; Security.</p>
+                </div>
+              </section>
+            )}
           </div>
 
           <CaseStudyGallery

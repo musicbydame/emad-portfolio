@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, BrandLinkIcon } from "@/components/icons";
 import { SHORT_LABEL } from "@/components/work";
-import { featuredProjects as projects, getMedia, isDownload } from "@/content/projects";
+import { featuredProjects as projects, getMedia, isDownload, projectLinkHref } from "@/content/projects";
 
 const HEADER = 64;
 /** Where the preview pins. Matches `top` on .split-preview in globals.css. */
@@ -44,7 +44,7 @@ export function ProjectSplit({
   const project = projects[index];
   const media = galleries[index];
   const active = media[shot];
-  const links = project.links.filter((link, i) => i === 0 || isDownload(link.href));
+  const links = project.download ? project.links : project.links.filter((link, i) => i === 0 || isDownload(link.href));
 
   const showProject = useCallback((next: number) => {
     setCurrent((now) => (now.index === next ? now : { index: next, shot: 0 }));
@@ -280,25 +280,28 @@ export function ProjectSplit({
           ))}
         </div>
 
-        <div key={project.slug} className="split-text split-actions flex flex-wrap gap-2">
+        <div key={project.slug} className="split-text split-actions flex flex-wrap gap-2 max-sm:[&>a]:px-2">
           <Link
             href={`/work/${project.slug}`}
             transitionTypes={["nav-forward"]}
             className="inline-flex min-h-11 items-center gap-2 rounded-control bg-accent px-4 text-[0.9375rem] font-medium text-surface transition-colors duration-(--dur-fast) hover:bg-accent-hover"
           >
             Case study
-            <ArrowRightIcon className="size-4" />
+            <ArrowRightIcon className="hidden size-4 min-[22rem]:block" />
           </Link>
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={projectLinkHref(project, link.href)}
+              title={link.label}
               target={isDownload(link.href) ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium transition-colors duration-(--dur-fast) hover:border-accent/60 hover:text-accent-ink"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium transition-colors duration-(--dur-fast) hover:border-accent/60 hover:text-accent-ink"
             >
               <BrandLinkIcon href={link.href} className="size-4" />
-              {link.label}
+              <span className={project.download && !isDownload(link.href) ? "sr-only" : undefined}>
+                {project.download && isDownload(link.href) ? "Download" : link.label}
+              </span>
             </a>
           ))}
         </div>
