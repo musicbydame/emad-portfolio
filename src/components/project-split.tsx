@@ -10,7 +10,7 @@ import { getMedia, isDownload, projects } from "@/content/projects";
 const HEADER = 64;
 /** Where the preview pins. Matches `top` on .split-preview in globals.css. */
 const PIN = 80;
-/** With no input for this long, the preview moves on by itself. */
+/** How long a screenshot, or a clip that has finished, stays up before the preview moves on. */
 const IDLE_MS = 6000;
 /** Scrolling faster than this (px per ms) waits until it slows down before switching. */
 const FAST = 1.5;
@@ -38,6 +38,8 @@ export function ProjectSplit({
   const [visible, setVisible] = useState(false);
   /** The project whose clip has loaded. Set after a pause, so passing projects don't download. */
   const [clip, setClip] = useState<string | null>(null);
+  /** The project whose clip has played through, or can't play. */
+  const [finished, setFinished] = useState<string | null>(null);
 
   const project = projects[index];
   const media = galleries[index];
@@ -107,15 +109,20 @@ export function ProjectSplit({
   }, [project.slug, visible]);
 
   useEffect(() => {
-    // Autoplay can be blocked even when muted. The still stays up if so.
-    if (visible && !paused && shot === 0) video.current?.play().catch(() => {});
-    else video.current?.pause();
+    if (visible && !paused && shot === 0) {
+      video.current?.play().catch((error: DOMException) => {
+        // Autoplay can be blocked even when muted. The still stays up, so don't wait for an ending.
+        if (error.name === "NotAllowedError") setFinished(clip);
+      });
+    } else video.current?.pause();
   }, [clip, visible, paused, shot]);
 
-  // Moves on after six seconds without input. Any input in the preview, or scrolling, restarts the wait.
+  // Moves on after six seconds without input. A clip plays to its end before the six seconds start.
+  // Any input in the preview, or scrolling, restarts the wait.
+  const holding = shot === 0 && finished !== project.slug;
   useEffect(() => {
     const panel = preview.current;
-    if (!panel || !visible || paused || prefersStill()) return;
+    if (!panel || !visible || paused || holding || prefersStill()) return;
     let timer: number;
     const wait = () => {
       window.clearTimeout(timer);
@@ -130,7 +137,7 @@ export function ProjectSplit({
       inputs.forEach((name) => panel.removeEventListener(name, wait));
       window.removeEventListener("scroll", wait);
     };
-  }, [index, shot, visible, paused, step]);
+  }, [index, shot, visible, paused, holding, step]);
 
   // Keep the current thumbnail in view. Scrolls the row only, never the page.
   useEffect(() => {
@@ -215,10 +222,12 @@ export function ProjectSplit({
                           src={`/media/${item.slug}/preview.mp4`}
                           autoPlay
                           muted
-                          loop
                           playsInline
                           aria-hidden
                           tabIndex={-1}
+                          onPlay={() => setFinished(null)}
+                          onEnded={() => setFinished(item.slug)}
+                          onError={() => setFinished(item.slug)}
                           onPlaying={(e) => {
                             e.currentTarget.dataset.playing = "";
                           }}
