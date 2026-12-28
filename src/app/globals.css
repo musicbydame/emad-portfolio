@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --color-wall: #ffffff;
+  --color-ink: #121014;
+  --color-muted: #5d5862;
+  --color-edge: rgb(18 16 20 / 0.5);
+  /* The backdrop in the portrait, darkened until it reads as text on white. */
+  --color-magenta: #a3149b;
+}
+
+body {
+  background: var(--color-wall);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-wall);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-magenta);
+  outline-offset: 4px;
+}
+
+@utility page {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* Two lines on a phone, one wall-wide line from 640px. */
+@utility name-size {
+  font-size: 35vw;
+  line-height: 0.82;
+
+  @media (width >= 40rem) {
+    font-size: min(19.4vw, 19.4rem);
+    white-space: nowrap;
+  }
+}
+
+@utility title-size {
+  font-size: clamp(3.75rem, 13vw, 12rem);
+  line-height: 0.85;
+}
+
+@utility head-size {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@utility work-size {
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+}
+
+/* Keeps light screenshots from dissolving into the wall. A shadow, since some windows have round, transparent corners. */
+@utility frame {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 1px var(--color-edge));
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    color: var(--color-magenta);
+  }
+}
