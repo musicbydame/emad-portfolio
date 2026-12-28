@@ -75,7 +75,7 @@ export default function Home() {
                   className={inlineLinkClass}
                 >
                   DAME
-                </a>. I’m CompTIA A+ certified and pursuing a career in IT.
+                </a>. I’m studying for CompTIA A+ and pursuing a career in IT.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-4">
                 <a
@@ -84,6 +84,13 @@ export default function Home() {
                 >
                   <MailIcon className="size-5 max-[370px]:hidden" />
                   Email me
+                </a>
+                <a
+                  href="/emad-ahang-resume.pdf"
+                  target="_blank"
+                  className="inline-flex min-h-11 items-center rounded-control border border-line-strong bg-surface px-4 font-medium max-[370px]:px-3 max-[370px]:text-sm text-ink transition-colors duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/65 hover:text-accent-ink sm:px-5"
+                >
+                  Resume
                 </a>
                 <ul aria-label="Social and music profiles" className="flex flex-wrap items-center gap-2">
                   {profiles.map(({ name, url, Icon }) => (
@@ -137,8 +144,8 @@ export default function Home() {
                 </div>
                 <p className="mt-6 max-w-[50ch] text-lg leading-relaxed">
                   I’m Emad, a software engineer, music producer, and DJ based in Chicago.
-                  I’ve earned my CompTIA A+ certification and I’m continuing my IT
-                  training as I work toward a career in the field.
+                  I’m studying for my CompTIA A+ certification and training in
+                  hands-on IT support as I work toward a career in the field.
                 </p>
                 <p className="mt-4 max-w-[50ch] leading-relaxed text-muted">
                   Bo Hubbard and I built{" "}
