@@ -80,7 +80,7 @@ export type Project = {
   highlights: string[];
   /** The logo without its app-icon background, for use on the brand colors in globals.css. */
   mark: StaticImageData;
-  /** 16:9 still for the home page. Every project also needs public/media/<slug>/preview.mp4 to play over it. */
+  /** 16:9 still shown until playback starts. */
   preview: StaticImageData;
   cover: Shot;
   /** Set when public/media/<slug>/intro.mp4 exists. */
@@ -94,12 +94,13 @@ export type Project = {
 };
 
 /** The video and every screenshot, each with the text to show under it. */
-export type Media = Shot & { label: string; text: string; video?: true };
+export type Media = Shot & { label: string; text: string; video?: string };
 
 export function getMedia(project: Project): Media[] {
+  const video = `/media/${project.slug}/${project.video ? "intro" : "preview"}.mp4`;
   const shots = [project.cover, ...project.sections.flatMap((section) => section.shots)];
   return [
-    { img: project.preview, alt: "", label: "Overview", text: project.spotlight, video: true },
+    { img: project.preview, alt: "", label: "Overview", text: project.spotlight, video },
     ...shots.map((shot) => ({ ...shot, label: shot.name ?? project.title, text: shot.caption ?? "" })),
   ];
 }

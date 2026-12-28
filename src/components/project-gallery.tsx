@@ -150,7 +150,7 @@ export function ProjectGallery() {
                   slug={selectedProject.slug}
                   title={selectedProject.title}
                   poster={selectedProject.preview.src}
-                  src={selectedProject.video ? undefined : `/media/${selectedProject.slug}/preview.mp4`}
+                  src={shot.video}
                 />
               </div>
             ) : (

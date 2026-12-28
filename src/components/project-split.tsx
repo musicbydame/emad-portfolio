@@ -219,7 +219,7 @@ export function ProjectSplit({
                       {slide.video && i === index && clip === item.slug && (
                         <video
                           ref={video}
-                          src={`/media/${item.slug}/preview.mp4`}
+                          src={slide.video}
                           autoPlay
                           muted
                           playsInline
