@@ -63,8 +63,8 @@ export default function Home() {
               <h1 className="text-[clamp(2.5rem,14vw,6.5rem)] leading-none font-extrabold tracking-[-0.05em] [word-spacing:0.045em] md:text-[min(7.9vw,6.5rem)]">
                 {site.name}<span className="text-accent">.</span>
               </h1>
-              <p className="mt-4 font-display text-[clamp(1rem,4.8vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] text-accent-ink md:text-[min(2.4vw,1.875rem)]">
-                Software engineer &amp; music producer
+              <p className="mt-4 text-balance! font-display text-[clamp(1rem,4.8vw,1.875rem)] leading-tight font-semibold tracking-[-0.03em] text-accent-ink md:text-[min(2.4vw,1.875rem)]">
+                IT technician, AI-assisted software engineer &amp; music producer
               </p>
               <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-muted lg:text-lg">
                 I’m based in Chicago, where I build Mac apps and audio plug-ins. I produce music and DJ as{" "}
@@ -143,7 +143,7 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="mt-6 max-w-[50ch] text-lg leading-relaxed">
-                  I’m Emad, a software engineer, music producer, and DJ based in Chicago.
+                  I’m Emad, an AI-assisted software engineer, music producer, and DJ based in Chicago.
                   I’m studying for my CompTIA A+ certification and training in
                   hands-on IT support as I work toward a career in the field.
                 </p>
