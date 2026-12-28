@@ -109,12 +109,12 @@ export function ProjectGallery() {
         <dialog
           ref={dialogRef}
           aria-labelledby="modal-project-title"
-          className="animate-scrim fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-midnight/78 p-3 text-ink backdrop-blur-sm open:flex sm:p-6"
+          className={`animate-scrim fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-midnight/78 text-ink backdrop-blur-sm open:flex ${shot.video ? "p-3 sm:p-6" : ""}`}
           onClick={closeModal}
           onCancel={closeModal}
         >
           <div
-            className="preview-panel animate-modal flex max-h-full flex-col overflow-y-auto rounded-panel bg-surface shadow-2xl"
+            className={`animate-modal flex max-h-full flex-col overflow-y-auto bg-surface shadow-2xl ${shot.video ? "preview-panel rounded-panel" : "w-full"}`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 p-3 sm:px-4">
@@ -143,8 +143,8 @@ export function ProjectGallery() {
               </button>
             </div>
 
-            <div className="brand relative aspect-video w-full shrink-0 overflow-hidden" data-project={selectedProject.slug}>
-              {shot.video ? (
+            {shot.video ? (
+              <div className="shrink-0">
                 <ProjectIntro
                   key={selectedProject.slug}
                   slug={selectedProject.slug}
@@ -152,17 +152,17 @@ export function ProjectGallery() {
                   poster={selectedProject.preview.src}
                   src={selectedProject.video ? undefined : `/media/${selectedProject.slug}/preview.mp4`}
                 />
-              ) : (
+              </div>
+            ) : (
+              <div key={`${selectedProject.slug}-${safeShotIdx}`} className="min-h-[min(12rem,56.25vw)] overflow-y-auto">
                 <Image
-                  key={`${selectedProject.slug}-${safeShotIdx}`}
                   src={shot.img}
                   alt={shot.alt}
-                  fill
-                  sizes="(min-width: 76rem) 76rem, 96vw"
-                  className="object-contain"
+                  sizes="100vw"
+                  className="h-auto w-full"
                 />
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="flex items-center gap-2 border-b border-line p-3 sm:px-4">
               <div className="no-scrollbar -m-1 flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
