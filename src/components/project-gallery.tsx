@@ -13,7 +13,7 @@ import {
 import { ProjectIntro } from "@/components/project-intro";
 import { ProjectSplit } from "@/components/project-split";
 import { SHORT_LABEL } from "@/components/work";
-import { getMedia, isDownload, projects } from "@/content/projects";
+import { featuredProjects as projects, getMedia, isDownload } from "@/content/projects";
 
 export function ProjectGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
