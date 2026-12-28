@@ -222,7 +222,7 @@ export const projects: Project[] = [
     intro:
       "Running a music project means checking a dozen dashboards. Dame Terminal pulls them into one native Mac app and opens on the next thing that needs doing.",
     cover: { img: dtHome, alt: "Dame Terminal home screen with today’s focus, four headline numbers, a weekly checklist and a to-do list" },
-    note: "Figures, tasks and bookings are blurred, since the app runs on private data.",
+    note: "Money and analytics are blurred. The tasks shown are examples.",
     facts: [
       ["Who it’s for", "Me. It’s a private tool, so there’s no download."],
       ["Runs on", "macOS 15 or later, with a menu bar summary"],
