@@ -88,6 +88,7 @@ export type Project = {
   /** Shown under the cover when a screenshot needs explaining. */
   note?: string;
   facts: [term: string, detail: string][];
+  download?: { app: string; details: string; note: string; updates: string };
   /** The first is the primary action button. */
   links: { label: string; href: string }[];
   sections: { title: string; body: string; shots: Shot[] }[];
@@ -108,10 +109,10 @@ export function getMedia(project: Project): Media[] {
 /** Links that download a file from this site instead of opening another one. */
 export const isDownload = (href: string) => href.startsWith("/download/");
 
-const firstOpen: [string, string] = [
-  "First open",
-  "macOS blocks it once. Open System Settings → Privacy & Security and click Open Anyway.",
-];
+/** Show the Mac setup instructions before visitors download from a project card. */
+export function projectLinkHref(project: Project, href: string) {
+  return project.download && isDownload(href) ? `/work/${project.slug}#download` : href;
+}
 
 export const projects: Project[] = [
   {
@@ -145,14 +146,16 @@ export const projects: Project[] = [
     facts: [
       ["Formats", "AU and VST3 (macOS universal)"],
       ["Platform", "macOS, Apple silicon Hub installer"],
-      firstOpen,
       ["Pricing", "Free with lifetime key requested inside the Hub"],
       ["Architecture", "C++17 & JUCE DSP core, Tauri + React desktop Hub"],
     ],
-    links: [
-      { label: "Download the Hub", href: "/download/chained-up-audio" },
-      { label: "Source on GitHub", href: "https://github.com/musicbydame/chained-up-audio-plugins" },
-    ],
+    download: {
+      app: "Chained Up Audio Hub",
+      details: "Needs a Mac with Apple silicon (M1 or later).",
+      note: "All 7 plugins come inside. To unlock them, click Activate Key, then Request Code, and send the email. Dame replies with a free lifetime code.",
+      updates: "New versions of the plugins come out regularly, so keep them up to date. Open the Hub to see what’s new, then click Update on each plugin.",
+    },
+    links: [{ label: "Download for Mac", href: "/download/chained-up-audio" }],
     sections: [
       {
         title: "Five tools built for club low end",
@@ -248,10 +251,15 @@ export const projects: Project[] = [
     facts: [
       ["Components", "Native macOS editor + Pickup VST3/AU DAW recorder"],
       ["Platform", "macOS 15+, Apple silicon"],
-      firstOpen,
       ["Pricing", "Free"],
       ["Stack", "Swift 6, SwiftUI, AVFoundation, on-device Whisper"],
     ],
+    download: {
+      app: "Syncopate",
+      details: "Needs a Mac with Apple silicon (M1 or later) and macOS 15 or later.",
+      note: "Free. Syncopate Pickup comes inside. Turn it on in Settings, then restart your DAW.",
+      updates: "New versions of Syncopate come out regularly, so keep it up to date. It checks by itself, or you can choose Check for Updates in the Syncopate menu.",
+    },
     links: [
       { label: "Download for Mac", href: "/download/syncopate" },
       { label: "Read more on GitHub", href: "https://github.com/musicbydame/syncopate" },
@@ -481,11 +489,16 @@ export const projects: Project[] = [
     note: "The screenshots show the current app with a sample workload on a staged desktop. The video shows an earlier panel design.",
     facts: [
       ["Platform", "macOS 26 or later, Apple silicon"],
-      firstOpen,
       ["Interface", "SwiftUI and AppKit"],
       ["History", "Last 60 minutes, held in memory"],
       ["Sampling", "Every 2 seconds while open, every 10 seconds while closed"],
     ],
+    download: {
+      app: "Simmer",
+      details: "Needs a Mac with Apple silicon (M1 or later) and macOS 26 or later.",
+      note: "Free. Move Simmer to Applications so it can update itself. Open it from the menu bar.",
+      updates: "By default, Simmer checks for a new version once a day and installs it when you quit. To get it sooner, open Simmer’s settings and click Check for updates.",
+    },
     links: [
       { label: "Download for Mac", href: "/download/simmer" },
       { label: "Read more on GitHub", href: "https://github.com/musicbydame/simmer" },

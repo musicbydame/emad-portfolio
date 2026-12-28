@@ -13,7 +13,7 @@ import {
 import { ProjectIntro } from "@/components/project-intro";
 import { ProjectSplit } from "@/components/project-split";
 import { SHORT_LABEL } from "@/components/work";
-import { featuredProjects as projects, getMedia, isDownload } from "@/content/projects";
+import { featuredProjects as projects, getMedia, isDownload, projectLinkHref } from "@/content/projects";
 
 export function ProjectGallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -211,7 +211,7 @@ export function ProjectGallery() {
                   {labelledLinks.map((link) => (
                     <a
                       key={link.href}
-                      href={link.href}
+                      href={projectLinkHref(selectedProject, link.href)}
                       target={isDownload(link.href) ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/60 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
