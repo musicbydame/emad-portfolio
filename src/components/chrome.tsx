@@ -49,7 +49,7 @@ export function Header() {
 
         <nav aria-label="Main" className="ml-auto flex items-center gap-5 text-[0.9375rem] font-medium sm:gap-9">
           <Link
-            href={pathname === "/" ? "/#work" : "/work"}
+            href="/work"
             aria-current={isWork ? "page" : undefined}
             className="inline-flex min-h-11 items-center hover:text-accent-ink aria-[current]:text-accent-ink"
           >
