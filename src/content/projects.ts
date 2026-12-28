@@ -36,7 +36,7 @@ import syncDark from "@media/syncopate/sync-dark.webp";
 import syncLight from "@media/syncopate/sync-light.webp";
 import fxLanes from "@media/syncopate/timeline-fx-lanes.webp";
 
-type Shot = { img: StaticImageData; alt: string; name?: string; caption?: string };
+export type Shot = { img: StaticImageData; alt: string; name?: string; caption?: string };
 
 export const groups = ["Audio and music", "Operations and IT"] as const;
 
@@ -44,14 +44,20 @@ export type Project = {
   slug: string;
   title: string;
   group: (typeof groups)[number];
-  /** One sentence for the wall label and the page description. */
+  year: string;
+  role: string;
+  stack: string;
+  /** Concise, concrete gallery card description. */
   summary: string;
+  /** Full technical lead for detail views and case study header. */
   intro: string;
+  /** Concrete engineering & product highlights shown in gallery detail view. */
+  highlights: string[];
   cover: Shot;
   /** Shown under the cover when a screenshot needs explaining. */
   note?: string;
   facts: [term: string, detail: string][];
-  /** The first is the button. */
+  /** The first is the primary action button. */
   links: { label: string; href: string }[];
   sections: { title: string; body: string; shots: Shot[] }[];
 };
@@ -61,15 +67,28 @@ export const projects: Project[] = [
     slug: "chained-up-audio",
     title: "Chained Up Audio",
     group: "Audio and music",
-    summary: "Seven AU and VST3 plug-ins for bass-heavy electronic music, and the Mac app that installs them.",
+    year: "2026",
+    role: "C++17 / JUCE plug-in suite & macOS Hub",
+    stack: "C++17, JUCE, Tauri, React",
+    summary:
+      "Seven real-time AU/VST3 plug-ins built in C++17 and JUCE for club low end, resonance control, vocal warping, and sample browsing, shipped via a native macOS Audio Hub.",
     intro:
-      "Seven plug-ins for bass-heavy electronic music on macOS. Five are for mixing, two are for writing, and one Mac app installs and updates them all.",
-    cover: { img: hub, alt: "Audio Hub with Velvet selected: its description and formats on the left, a large preview on the right, and cards for the other plug-ins below" },
+      "A complete suite of seven macOS audio plug-ins engineered in C++17 and JUCE specifically for bass-heavy electronic production. Five target club mixing problems (dynamic resonance suppression, kick-to-bass phase alignment, sub/mid glue compression, band-targeted transient shaping, and tempo-synced reverse reverb risers) and two accelerate writing (tempo-locked vocal warping and unified Splice/iCloud/local sample digging). A companion Tauri + React Audio Hub handles one-click AU/VST3 installs, updates, and licensing.",
+    highlights: [
+      "Real-time DSP visualization in every plug-in: live FFT notches, kick/bass phase clash scopes, sub-top cohesion meters, and scrolling transient strips.",
+      "Surgical low-end control: Velvet (dynamic resonance), Recoil (auto-phase sidechain ducking with 20 ms lookahead), Weld (phase-locked crossover glue), and Bite (band-split transient shaper).",
+      "Writing tools that stay in DAW tempo: Cadence warps vocals with Vocal Pro/Solo/Complex modes and pitch/formant lock; Stash indexes Splice, iCloud, and local drives with direct drag-out WAV.",
+      "Native Apple silicon Audio Hub manages AU + VST3 installation, rescans, presets, and lifetime license activation from a single desktop window.",
+    ],
+    cover: {
+      img: hub,
+      alt: "Chained Up Audio Hub with Velvet selected: installation details, AU/VST3 formats, live spectrum preview, and the full plug-in roster below",
+    },
     facts: [
-      ["Formats", "AU and VST3"],
-      ["Runs on", "macOS. The Hub needs Apple silicon."],
-      ["Price", "Free. Request a code in the Hub and I’ll email it back."],
-      ["Built with", "C++17 and JUCE, with a Tauri and React Hub"],
+      ["Formats", "AU and VST3 (macOS universal)"],
+      ["Platform", "macOS, Apple silicon Hub installer"],
+      ["Pricing", "Free with lifetime key requested inside the Hub"],
+      ["Architecture", "C++17 & JUCE DSP core, Tauri + React desktop Hub"],
     ],
     links: [
       { label: "Download the Hub", href: "https://github.com/musicbydame/chained-up-audio-plugins/releases/latest" },
@@ -77,22 +96,64 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: "For the mix",
-        body: "The low end is where club tracks fall apart, so four of these work on resonance, ducking, phase and attack. The fifth builds a swell into the hit. Each one draws what it is doing to the sound while it does it.",
+        title: "Five tools built for club low end",
+        body: "Club mixes break in the sub, low-mid, and harsh upper-mid bands. Each mixing plug-in pairs real-time spectral or waveform metering directly with low-latency C++17 processing so you can see exactly where kick and bass cancel, where resonances spike, or how much attack is being shaved off.",
         shots: [
-          { img: velvet, name: "Velvet", caption: "Turns down harsh resonances as they appear, inside the range you choose.", alt: "Velvet spectrum with blue notches at the resonant peaks" },
-          { img: recoil, name: "Recoil", caption: "Ducks the bass under the kick and lines up their phase when the two cancel.", alt: "Recoil ducking curve over the kick and bass waveforms, with the phase bar below" },
-          { img: weld, name: "Weld", caption: "Compresses sub and mid bass as one, with a meter for how well they move together.", alt: "Weld showing sub and top bass waveforms, a crossover graph and a cohesion reading of 93%" },
-          { img: bite, name: "Bite", caption: "Softens or boosts attacks in the part of the spectrum you pick.", alt: "Bite frequency graph with the attack reduction curve and a strip of recent transients" },
-          { img: inhale, name: "Inhale", caption: "Builds a reverse reverb swell that lands on a hit.", alt: "Inhale showing a swell growing into a hit, with its spectrum below" },
+          {
+            img: velvet,
+            name: "Velvet",
+            caption:
+              "Dynamic resonance suppressor with adjustable low/high cut bounds, soft/hard knee shaping, L/R or M/S routing, and live spectral notch tracking.",
+            alt: "Velvet spectrum with blue notches carving resonant peaks between 500 Hz and 6.54 kHz",
+          },
+          {
+            img: recoil,
+            name: "Recoil",
+            caption:
+              "Spectral kick-to-bass sidechain ducking with automatic phase alignment, crossover split (duck below 320 Hz), up to 20 ms lookahead, and a real-time pre/post clash meter.",
+            alt: "Recoil ducking curve over kick and bass waveforms with live pre/post phase clash readout",
+          },
+          {
+            img: weld,
+            name: "Weld",
+            caption:
+              "Phase-locked sub and top-bass glue compressor featuring an adjustable crossover (110 Hz), harmonic bridge, mono-sub stereo taper, and a live cohesion readout.",
+            alt: "Weld displaying phase-locked sub and top bass waveforms, crossover bridge, and 93% cohesion meter",
+          },
+          {
+            img: bite,
+            name: "Bite",
+            caption:
+              "Frequency-targeted transient shaper with cut/boost modes, L/R and M/S processing, short/medium/long/hi-res detection windows, and a live scrolling transient activity strip.",
+            alt: "Bite frequency graph with high-frequency transient cut curve and scrolling transient activity lane",
+          },
+          {
+            img: inhale,
+            name: "Inhale",
+            caption:
+              "Tempo-synced reverse reverb riser and impact generator with Shimmer space, tension/sweep/gap shaping, rhythmic gate/ramp modulation, and drag-to-DAW WAV export.",
+            alt: "Inhale building a 1-bar shimmer reverse reverb swell into a hit with spectrum metering",
+          },
         ],
       },
       {
-        title: "For writing",
-        body: "Two for earlier in the process, when a vocal won’t sit at your tempo or you can’t find the right sound.",
+        title: "Two writing tools that stay on the grid",
+        body: "Built for the early stage of a track when an acapella drifts off BPM or your sample library is scattered across Splice, iCloud Drive, and local drives.",
         shots: [
-          { img: cadence, name: "Cadence", caption: "Fits a vocal to the project tempo. Move the warp markers, then drag out the WAV.", alt: "Cadence with a vocal waveform warped from 120 to 128 BPM" },
-          { img: stash, name: "Stash", caption: "Browses Splice, iCloud Drive and local samples in one place, auditioned in time.", alt: "Stash sample browser filtered by author, pack and type, with a waveform preview" },
+          {
+            img: cadence,
+            name: "Cadence",
+            caption:
+              "DAW-synced vocal warping with Vocal Pro, Solo, and Complex engines, grid-snapped warp markers, tighten/swing/phase nudge controls, pitch/formant lock, and direct WAV drag export.",
+            alt: "Cadence warping a 4-bar vocal take from 120 to 128 BPM with locked grid markers",
+          },
+          {
+            img: stash,
+            name: "Stash",
+            caption:
+              "Unified sample browser indexing Splice, iCloud Drive, and local folders across Author, Pack, Folder, Type, Subtype, BPM, and Key with tempo-synced auditioning and drag-out export.",
+            alt: "Stash sample browser filtering loops by author, pack, BPM, and key with live waveform preview",
+          },
         ],
       },
     ],
@@ -101,15 +162,28 @@ export const projects: Project[] = [
     slug: "syncopate",
     title: "Syncopate",
     group: "Audio and music",
-    summary: "A Mac reel editor for producers and DJs that swaps phone audio for the real track, already in sync.",
+    year: "2026",
+    role: "Native Swift 6 reel editor & DAW capture plug-in",
+    stack: "Swift 6, SwiftUI, AVFoundation, Whisper",
+    summary:
+      "A native macOS vertical video editor for DJs and producers that aligns raw phone clips to your studio master down to the millisecond, adds beat-snapped FX and local Whisper captions, and pairs with a DAW recorder plug-in.",
     intro:
-      "Phone clips from the studio or the booth look fine and sound terrible. Syncopate finds where the clip sits in your track, swaps in the clean audio, and exports a vertical reel.",
-    cover: { img: syncLight, alt: "Syncopate in light mode: clip queue on the left, a vertical preview with captions in the middle, audio sync controls on the right, and a timeline below" },
+      "Studio and club phone clips look great on camera but sound muddy through a phone mic. Syncopate analyzes your clip against your bounced master audio, locks them in sync down to sub-millisecond accuracy, and gives you a fast, beat-snapped vertical timeline with stacked effect lanes and on-device Whisper transcription. Its companion DAW plug-in, Pickup, captures 1080p 60fps screen, camera, mic, and 48 kHz master audio in one take.",
+    highlights: [
+      "Automatic audio-to-video alignment with live BPM/match confidence, plus ±1 frame and ±1 ms manual nudge controls and Studio/Club mic bleed blending.",
+      "Beat-snapped multi-track timeline featuring 14 stackable visual effects (camera flash, zoom punch, RGB split, VHS grain) across dedicated FX lanes and 12 local Whisper caption styles.",
+      "Pickup companion VST3/AU master-bus plug-in records Ableton Live or Logic Pro at 1080p 60fps with webcam inset, Scarlett/mic input gain, automatic -12 dB voice ducking, and live take markers.",
+      "Premiere-compatible J/K/L transport shortcuts, light and dark interface modes, and FCPXML timeline export into Final Cut Pro, DaVinci Resolve, or Premiere Pro.",
+    ],
+    cover: {
+      img: syncDark,
+      alt: "Syncopate dark mode interface showing clip queue, vertical preview with captions, sub-millisecond audio sync controls, and stacked FX timeline",
+    },
     facts: [
-      ["What it is", "A Mac app plus a recorder plug-in for your DAW"],
-      ["Runs on", "macOS 15 or later, Apple silicon"],
-      ["Price", "Free"],
-      ["Built with", "Swift 6, SwiftUI, AVFoundation, Whisper"],
+      ["Components", "Native macOS editor + Pickup VST3/AU DAW recorder"],
+      ["Platform", "macOS 15+, Apple silicon"],
+      ["Pricing", "Free"],
+      ["Stack", "Swift 6, SwiftUI, AVFoundation, on-device Whisper"],
     ],
     links: [
       { label: "Download for Mac", href: "https://github.com/musicbydame/syncopate/releases/latest" },
@@ -117,24 +191,49 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: "Cut to the beat",
-        body: "It detects the tempo and the drop, then snaps trims and effects to the grid. There are 14 effects on stacked lanes and 12 caption styles, transcribed on your Mac.",
+        title: "Beat-locked timeline and stacked FX",
+        body: "Syncopate detects tempo and drop positions automatically so trims, captions, and visual cuts snap directly to the musical grid instead of hunting through frames. Preset workflows speed up studio breakdowns, DJ booth moments, and talking-head reels.",
         shots: [
-          { img: fxLanes, alt: "Timeline with video, synced audio, captions and three lanes of effects" },
+          {
+            img: fxLanes,
+            name: "Multi-lane FX timeline",
+            caption:
+              "Video, synced master waveform, transcribed Whisper caption blocks, and three stacked effect lanes snapped directly to the beat grid.",
+            alt: "Timeline with video, synced master waveform, captions, and three stacked beat-snapped FX lanes",
+          },
         ],
       },
       {
-        title: "Pickup, the recorder",
-        body: "Pickup is a plug-in that sits last on the master, as a VST3 for Ableton Live or an Audio Unit for Logic Pro. It captures the screen, master audio, camera and mic together, so there is nothing to line up afterwards.",
+        title: "Pickup: capture everything from the master bus",
+        body: "Instead of juggling OBS, screen recordings, voice memos, and DAW bounces, Pickup sits last on your master channel as a VST3 (Ableton Live) or Audio Unit (Logic Pro). It records your screen, camera, mic, and stereo 48 kHz / 24-bit master audio in lockstep with automatic voice ducking and take markers.",
         shots: [
-          { img: pickupRecord, name: "Record", caption: "Screen, camera, mic and master levels in one window.", alt: "Pickup recording Ableton Live with a camera inset, microphone settings and master levels" },
-          { img: pickupSend, name: "Send", caption: "A finished vertical take goes straight to the editor.", alt: "A finished vertical take in Pickup with the camera above the session and a Send to Syncopate button" },
+          {
+            img: pickupRecord,
+            name: "Pickup capture",
+            caption:
+              "1080p 60fps Ableton Live capture with webcam picture-in-picture, mic gain, -12 dB automatic music ducking, live master/mic meters, and take markers.",
+            alt: "Pickup recording an Ableton Live session with camera inset, mic ducking settings, and real-time stereo meters",
+          },
+          {
+            img: pickupSend,
+            name: "One-click handoff",
+            caption:
+              "Finished vertical takes frame the camera above the DAW session and jump straight into Syncopate for captions and cuts.",
+            alt: "Completed vertical take in Pickup framed with camera over the DAW session and a Send to Syncopate button",
+          },
         ],
       },
       {
-        title: "Works in the dark",
-        body: "Shortcuts follow Premiere, including J, K and L. When a reel needs more than the app does, it exports FCPXML for Final Cut Pro, Resolve or Premiere.",
-        shots: [{ img: syncDark, alt: "The same Syncopate window in dark mode" }],
+        title: "Light mode and pro NLE handoff",
+        body: "Full Premiere-style keyboard transport (J, K, L), native light and dark themes, and clean FCPXML export whenever a cut needs color grading or deeper finishing in Final Cut Pro, Resolve, or Premiere.",
+        shots: [
+          {
+            img: syncLight,
+            name: "Light interface",
+            caption: "The same Syncopate workspace in light mode for daytime studio editing.",
+            alt: "Syncopate editor interface rendered in light mode",
+          },
+        ],
       },
     ],
   },
@@ -142,25 +241,50 @@ export const projects: Project[] = [
     slug: "phrasewax",
     title: "Phrasewax",
     group: "Audio and music",
-    summary: "A Mac app for digging samples from YouTube: find a record, loop eight bars, drag the WAV into your DAW.",
+    year: "2026",
+    role: "Rust & Tauri 2 crate-digging desktop app",
+    stack: "Rust, Tauri 2, Python, librosa, SQLite",
+    summary:
+      "A local-first macOS sample digger built with Rust, Tauri 2, and librosa that shuffles obscure disco, soul, funk, and early house cuts from YouTube, measures BPM and key on-device, and drags beat-snapped loops straight into your DAW.",
     intro:
-      "Phrasewax shuffles through obscure disco, soul, funk and early house records on YouTube, tells you the BPM and key, and lets you drag the loop you like straight onto a track.",
-    cover: { img: dig, alt: "Phrasewax showing a 1976 disco record with its BPM, key and waveform, filters on the left and more records up next" },
-    note: "The records in these screenshots are made up, so no other artist’s artwork appears here.",
+      "Digging for obscure records on YouTube usually means jumping across tabs, guessing tempo by ear, recording system audio, and losing track of where a sample came from. Phrasewax brings crate digging into one fast desktop workflow: filter by style, decade, tempo, and key; audition records pitched to your project BPM like a turntable; isolate an 8-bar beat-snapped loop; and drag the WAV directly onto a DAW track with full source metadata saved.",
+    highlights: [
+      "Deep filtering across sample type (Acapella, Loop, Spoken, Break), genre (Disco, Soul, Funk, Gospel, Latin, Early House, R&B, Reggae, Dub), decade (50s–00s), tempo slider, and major/minor key.",
+      "On-device Python + librosa analysis measures BPM and musical key locally and maps an interactive waveform scrub bar.",
+      "Turntable-style project tempo playback lets you audition obscure grooves at your track's exact BPM before exporting a trimmed 8-bar WAV.",
+      "Local SQLite 'My Wax' archive stores every saved loop alongside its measured BPM, key, original YouTube source URL, and clearance notes.",
+    ],
+    cover: {
+      img: dig,
+      alt: "Phrasewax dig view showing a 1976 disco cut with BPM, key, interactive waveform, genre/decade/key filter rail, and upcoming queue",
+    },
+    note: "Record titles and artwork shown here are placeholder fixtures so third-party album art is not reproduced.",
     facts: [
-      ["Runs on", "macOS, Apple silicon"],
-      ["Price", "Free"],
-      ["Status", "In testing. The public download isn’t out yet."],
-      ["Built with", "Rust and Tauri 2, Python and librosa, SQLite"],
+      ["Platform", "macOS, Apple silicon"],
+      ["Pricing", "Free"],
+      ["Status", "In private testing ahead of public release"],
+      ["Architecture", "Rust + Tauri 2 shell, Python & librosa DSP, SQLite"],
     ],
     links: [{ label: "See it on musicbydame.com", href: "https://www.musicbydame.com/products" }],
     sections: [
       {
-        title: "Dig, loop, drag",
-        body: "Filter by style, decade, tempo and key. The BPM and key are measured on your Mac. Loops snap to the beat, and Play at runs every record at your project’s tempo, the way a turntable would.",
+        title: "Dig, pitch-match, loop, and drag",
+        body: "Filter down to a specific decade, key, or groove, shuffle through obscure uploads, mark an eight-bar region directly on the waveform, and drag the rendered WAV straight into Ableton or Logic without touching a file dialog.",
         shots: [
-          { img: loop, name: "Loop", caption: "Select eight bars, trim the ends and drag the WAV out.", alt: "An eight-bar loop selected on the waveform in Phrasewax" },
-          { img: wax, name: "My wax", caption: "Every saved cut keeps its BPM, key, source link and a clearance note.", alt: "Saved clips in Phrasewax, each with its BPM, key and a clearance note" },
+          {
+            img: loop,
+            name: "Beat-snapped loop selection",
+            caption:
+              "Highlight eight bars directly on the analyzed waveform, fine-trim the start and end points, and drag the WAV straight into a DAW arrangement.",
+            alt: "Eight-bar loop selection highlighted on the Phrasewax waveform",
+          },
+          {
+            img: wax,
+            name: "My Wax crate archive",
+            caption:
+              "Every saved cut stays indexed locally in SQLite with its BPM, key, source URL, and sample-clearance notes so nothing gets lost months later.",
+            alt: "Saved sample cuts in My Wax displaying BPM, musical key, source links, and clearance notes",
+          },
         ],
       },
     ],
@@ -169,15 +293,28 @@ export const projects: Project[] = [
     slug: "music-by-dame",
     title: "Music by Dame",
     group: "Audio and music",
-    summary: "My electronic music project: dark, stripped-back club records, DJ sets around Chicago, and the site that holds it all.",
+    year: "2025–26",
+    role: "Electronic music artist project & web platform",
+    stack: "Next.js, Tailwind CSS, Motion, Ableton",
+    summary:
+      "Stripped-back, bassline-driven Chicago tech house released on Glitchd Records, Divided Souls, and Decypher Digital, live club sets across Chicago, and the custom Next.js platform uniting releases, bookings, services, and software.",
     intro:
-      "I produce and DJ as Dame. The records are bassline-driven tech house, stripped back and built for club systems. I also designed and built the site they live on.",
-    cover: { img: clubCrowd, alt: "Dame behind the decks with an arm raised, seen from above, in a packed club under purple light" },
+      "I produce and DJ dark, stripped-back tech house built for club sound systems under the name Dame. Since 2025 I have released over ten label records and free downloads, played direct support across Chicago's premier rooms, and designed and engineered musicbydame.com from scratch as a unified home for releases, show bookings, mixing/mastering services, 1-on-1 Ableton lessons, and my audio software.",
+    highlights: [
+      "10+ releases since 2025 across Glitchd Records, Divided Souls, and Decypher Digital, including Feel The Static EP, Spine, Concentrate (with L3XX), and Rebirth EP.",
+      "Direct support sets for Layton Giordani, HNTR, and Devault at Cermak Hall, PRYSM, Spybar, Sound-Bar, and Concord Music Hall.",
+      "Custom Next.js + Tailwind + Motion artist platform unifying discography, show archives, studio mixing/mastering intake, Ableton coaching, and plug-in distribution.",
+      "Visual identity built around dark club acoustics, high-contrast condensed display typography, and live warehouse footage masked directly inside the DAME wordmark.",
+    ],
+    cover: {
+      img: clubCrowd,
+      alt: "Dame behind the DJ decks with arm raised in a packed Chicago club lit in purple",
+    },
     facts: [
       ["Labels", "Glitchd Records, Divided Souls, Decypher Digital"],
-      ["Direct support for", "Layton Giordani, HNTR and Devault"],
-      ["Rooms", "Cermak Hall, PRYSM, Spybar, Sound-Bar, Concord Music Hall"],
-      ["Site built with", "Next.js, Tailwind CSS and Motion"],
+      ["Direct support", "Layton Giordani, HNTR, Devault"],
+      ["Chicago rooms", "Cermak Hall, PRYSM, Spybar, Sound-Bar, Concord Music Hall"],
+      ["Web platform", "Next.js, Tailwind CSS, Motion"],
     ],
     links: [
       { label: "Visit musicbydame.com", href: "https://www.musicbydame.com" },
@@ -186,30 +323,55 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: "On stage",
-        body: "Opening, support and closing sets in Chicago’s clubs, from a sold-out Serum night at PRYSM to closing Sound-Bar with Westend.",
+        title: "Live in Chicago",
+        body: "Opening, direct support, and closing sets across Chicago's warehouse and club circuit, from a sold-out Serum night at PRYSM to closing Sound-Bar alongside Westend.",
         shots: [
-          { img: spybar, alt: "Dame with both arms up behind the decks at Spybar" },
-          { img: stageBlue, alt: "Dame facing a full warehouse crowd from behind the DJ booth, in blue light" },
+          {
+            img: spybar,
+            name: "Spybar",
+            caption: "Behind the booth at Spybar in River North.",
+            alt: "Dame with both arms raised behind the CDJs at Spybar",
+          },
+          {
+            img: stageBlue,
+            name: "Warehouse floor",
+            caption: "Facing a packed Chicago warehouse room bathed in blue stage lighting.",
+            alt: "Dame behind the DJ booth facing a full warehouse crowd under electric blue light",
+          },
         ],
       },
       {
-        title: "Records",
-        body: "Over ten releases since 2025, split between label records and free downloads.",
+        title: "Selected discography",
+        body: "Ten-plus releases since 2025 focused on heavy sub-bass weight, tight percussive grooves, and club-tested dynamics.",
         shots: [
-          { img: feelTheStatic, name: "Feel The Static", caption: "EP, Glitchd Records, 2026", alt: "Feel The Static cover art" },
-          { img: spine, name: "Spine", caption: "Single, Decypher Digital, 2026", alt: "Spine cover art" },
-          { img: concentrate, name: "Concentrate", caption: "Single with L3XX, Divided Souls, 2026", alt: "Concentrate cover art" },
-          { img: rebirth, name: "Rebirth", caption: "EP, Glitchd Records, 2025", alt: "Rebirth cover art" },
+          { img: feelTheStatic, name: "Feel The Static", caption: "EP on Glitchd Records (2026).", alt: "Feel The Static EP artwork" },
+          { img: spine, name: "Spine", caption: "Single on Decypher Digital (2026).", alt: "Spine single artwork" },
+          { img: concentrate, name: "Concentrate", caption: "Single with L3XX on Divided Souls (2026).", alt: "Concentrate single artwork" },
+          { img: rebirth, name: "Rebirth", caption: "EP on Glitchd Records (2025).", alt: "Rebirth EP artwork" },
         ],
       },
       {
-        title: "The site",
-        body: "Music, shows, mixing services, lessons and the software all run from one codebase. The logo on the home page is a window onto club footage.",
+        title: "The web platform",
+        body: "Designed and engineered as one codebase covering discography, live shows, mixing and mastering bookings, Ableton lessons, and audio software releases.",
         shots: [
-          { img: siteHome, alt: "musicbydame.com home page: the DAME logo filled with blue club footage on a near-black background" },
-          { img: siteMusic, name: "Discography", caption: "Every release, with the newest one up front.", alt: "The discography page with the cover of Flower In A Hurricane" },
-          { img: siteProducts, name: "Products", caption: "The plug-ins, shown running.", alt: "The products page with the Velvet plug-in centred between two others" },
+          {
+            img: siteHome,
+            name: "Home stage",
+            caption: "The DAME wordmark acts as an animated window onto live blue-lit club footage.",
+            alt: "musicbydame.com home page with club footage masked inside the DAME wordmark",
+          },
+          {
+            img: siteMusic,
+            name: "Discography",
+            caption: "Full release catalog highlighting the newest record up front with direct streaming links.",
+            alt: "Discography view on musicbydame.com featuring Flower In A Hurricane",
+          },
+          {
+            img: siteProducts,
+            name: "Software showcase",
+            caption: "Live interactive product presentation for the Chained Up Audio plug-in suite.",
+            alt: "Products page on musicbydame.com showcasing Velvet and companion audio plug-ins",
+          },
         ],
       },
     ],
@@ -218,31 +380,63 @@ export const projects: Project[] = [
     slug: "dame-terminal",
     title: "Dame Terminal",
     group: "Operations and IT",
-    summary: "A macOS app that runs the business side of a music project: Instagram, streaming, shows, releases and money.",
+    year: "2026",
+    role: "Native Swift 6 artist operations dashboard & MCP server",
+    stack: "Swift 6, SwiftUI, Node MCP, Metricool, Songstats",
+    summary:
+      "A private native macOS command center and menu bar app that consolidates Instagram/TikTok analytics, Songstats streaming data, Gmail booking extraction, finances, and a local Node MCP server into one daily snapshot.",
     intro:
-      "Running a music project means checking a dozen dashboards. Dame Terminal pulls them into one native Mac app and opens on the next thing that needs doing.",
-    cover: { img: dtHome, alt: "Dame Terminal home screen with today’s focus, four headline numbers, a weekly checklist and a to-do list" },
-    note: "Money and analytics are blurred. The tasks shown are examples.",
+      "Managing an active music project normally means checking Metricool, Songstats, Gmail, Google Sheets, calendars, and task lists across half a dozen browser tabs. Dame Terminal pulls every data source into one fast native macOS app built with Swift 6 and SwiftUI, opening directly to today's highest-priority focus, KPIs, and actionable tasks—backed by a local Node MCP server so AI tools can inspect and update the same state.",
+    highlights: [
+      "Daily resilient snapshot pipeline syncs Metricool, Songstats, Google Sheets, and Gmail into one local store; if an API flakes, the last verified snapshot stays live without blank states.",
+      "Dedicated Instagram and Reel Intel analytics compare daily reach on reel-posting days versus non-reel days, track 2027 follower/reel pace targets, and surface peak audience hours.",
+      "Automated Gmail booking parser extracts show inquiries into an approval inbox; confirming a show propagates dates, fees, and statuses straight to the schedule, calendar, and finance sheet.",
+      "Built-in Node MCP server and quick command bar let AI assistants read streaming stats, review inbox bookings, and manage weekly studio tasks directly.",
+    ],
+    cover: {
+      img: dtHome,
+      alt: "Dame Terminal home dashboard showing Today's Focus, four key music/social metrics, weekly checklist, and live to-do list",
+    },
+    note: "Private revenue, tasks, and booking figures are blurred because this dashboard runs on live personal data.",
     facts: [
-      ["Who it’s for", "Me. It’s a private tool, so there’s no download."],
-      ["Runs on", "macOS 15 or later, with a menu bar summary"],
-      ["Data from", "Metricool, Songstats, Google Sheets and Gmail"],
-      ["Built with", "Swift 6 and SwiftUI, with a Node MCP server"],
+      ["Audience", "Private internal tool (not distributed publicly)"],
+      ["Platform", "macOS 15+ native app + menu bar summary"],
+      ["Integrations", "Metricool, Songstats, Google Sheets, Gmail"],
+      ["Architecture", "Swift 6 & SwiftUI client, local Node MCP server"],
     ],
     links: [],
     sections: [
       {
-        title: "One place to look",
-        body: "A daily sync rebuilds a single local snapshot, and every screen reads from it. If a source fails, the last good numbers stay on screen.",
+        title: "One resilient daily snapshot",
+        body: "Every view reads from a single synced local snapshot rebuilt on schedule or on demand. Social reach, reel cadence, listener growth, and track rankings stay instant and offline-capable.",
         shots: [
-          { img: dtInstagram, name: "Instagram", caption: "Daily reach, and whether days with a reel do better than days without.", alt: "Instagram screen with a daily reach chart and a comparison of days with and without a reel" },
-          { img: dtReleases, name: "Releases", caption: "Streams, listeners and top tracks across platforms.", alt: "Releases and streaming screen with a listeners chart and a ranked list of tracks" },
+          {
+            img: dtInstagram,
+            name: "Instagram & Reel Intel",
+            caption:
+              "Tracks 2027 growth goals, daily reach curves, reel-day vs. rest-day lift comparisons, and peak audience posting windows pulled from Metricool.",
+            alt: "Instagram analytics dashboard comparing daily reach, reel cadence goals, and reel-day lift",
+          },
+          {
+            img: dtReleases,
+            name: "Releases & streaming",
+            caption:
+              "Aggregates cross-platform listeners, cumulative streams, and top-performing catalog tracks via Songstats.",
+            alt: "Releases screen showing listener trends and ranked track performance",
+          },
         ],
       },
       {
-        title: "From inbox to calendar",
-        body: "Booking emails are picked out of Gmail and wait for a yes or no. Confirmed shows move on to the schedule, the finance sheet and the calendar. An MCP server lets an AI assistant read and edit the same data.",
-        shots: [{ img: dtShows, alt: "Shows and booking screen listing played dates with their status" }],
+        title: "Inbox-to-calendar booking pipeline",
+        body: "Incoming booking threads are detected in Gmail and staged for one-click approval. Confirmed dates automatically update the live show ledger, calendar, and money tracker—and are queryable through the local MCP server.",
+        shots: [
+          {
+            img: dtShows,
+            name: "Shows & booking ledger",
+            caption: "Confirmed and played dates tracked end-to-end with venue, status, and fee sync.",
+            alt: "Shows and booking ledger listing played dates and statuses",
+          },
+        ],
       },
     ],
   },
@@ -250,15 +444,28 @@ export const projects: Project[] = [
     slug: "kenning",
     title: "Kenning",
     group: "Operations and IT",
-    summary: "An offline-first desktop app for IT certification exams, created with Bo Hubbard.",
+    year: "2026",
+    role: "Offline-first IT certification trainer (co-created with Bo Hubbard)",
+    stack: "Tauri 2, React 19, TypeScript, SQLite",
+    summary:
+      "An open-source, offline-first desktop app co-created with Bo Hubbard for CompTIA Security+, A+, and Network+ that trains real hands-on PBQs like firewall rules and log triage, scores readiness by exam domain, and rewrites missed questions.",
     intro:
-      "Certification exams ask you to do the job: write the firewall rule, read the log, put the response in order. Kenning drills those formats for Security+, A+ and Network+, with no account and no connection needed.",
-    cover: { img: practice, alt: "Kenning’s Practice screen on a Security+ firewall question, with two allow rules filled in and the question queue on the right" },
+      "Most IT exam prep tools train you to memorize multiple-choice phrasing rather than do the job. Co-created with Bo Hubbard, Kenning is a free, open-source macOS and Windows desktop app built on Tauri 2, React 19, and SQLite with zero accounts or cloud lock-in. It drills authentic performance-based questions (PBQs)—writing ordered DMZ firewall rules, diagnosing logs, and sequencing incident response—while estimating your score against the 750 pass mark and regenerating fresh variants of every question you miss.",
+    highlights: [
+      "Hands-on Performance-Based Questions (PBQs) for Security+ (SY0-701), A+, and Network+ including top-to-bottom firewall ACL builders, network troubleshooting, and log analysis.",
+      "Readiness & Domain Mastery engine estimates your score range against the 750 pass line and pinpoints the exact weighted exam domain costing the most points.",
+      "Co-authored the CompTIA A+ curriculum and built the AI variant-rewrite pipeline that regenerates missed hands-on questions with fresh subnets, IPs, and shuffled answer logic so you cannot memorize your way past weak spots.",
+      "100% local SQLite database with spaced-repetition Review queues, structured Learn lessons per objective, and full timed Exam simulations.",
+    ],
+    cover: {
+      img: practice,
+      alt: "Kenning Practice screen showing a hands-on Security+ DMZ firewall rule PBQ with interactive allow/deny rows and question queue",
+    },
     facts: [
-      ["Made with", "Bo Hubbard. We came up with it together. I worked on the A+ course and the AI rewrites of missed questions."],
-      ["Runs on", "macOS and Windows"],
-      ["Price", "Free and open source"],
-      ["Built with", "Tauri 2, React 19, TypeScript and SQLite"],
+      ["Co-creator", "Bo Hubbard — I authored the A+ course and AI missed-question rewrite system"],
+      ["Platforms", "macOS and Windows (offline-first, no account required)"],
+      ["License", "Free and open source"],
+      ["Stack", "Tauri 2, React 19, TypeScript, SQLite"],
     ],
     links: [
       { label: "Download Kenning", href: "https://github.com/bubb4rd/kenning/releases/latest" },
@@ -266,20 +473,47 @@ export const projects: Project[] = [
     ],
     sections: [
       {
-        title: "Know where you stand",
-        body: "Kenning estimates your exam score, shows which domain is costing you the most points, and queues what to study next.",
+        title: "Know which domain costs you the exam",
+        body: "Instead of generic percentage bars, Kenning weights every objective by its real CompTIA exam share, estimates your current score against 750, and highlights the single weakest objective to fix first.",
         shots: [
-          { img: today, name: "Today", caption: "The next thing to study, and your estimated score against the pass mark.", alt: "Today screen with 70 due cards, an estimated score of 604 and two weeks of answers" },
-          { img: mastery, name: "Mastery", caption: "Each exam domain against its target, with the weakest marked to fix first.", alt: "Mastery screen with a readiness gauge and progress bars for five exam domains" },
+          {
+            img: today,
+            name: "Today dashboard",
+            caption:
+              "Surfaces due spaced-repetition cards, current estimated exam score, recent answer velocity, and your highest-leverage next study action.",
+            alt: "Today screen displaying due cards, estimated score of 604, and recent study activity",
+          },
+          {
+            img: mastery,
+            name: "Weighted domain mastery",
+            caption:
+              "Breaks readiness down across all five weighted exam domains against a 75% target and flags the highest-weight gap (such as Security Operations at 28% of the exam) with a direct practice launch.",
+            alt: "Mastery screen showing 604 readiness gauge, five weighted domain progress bars, and objective-level breakdowns",
+          },
         ],
       },
       {
-        title: "Study, then prove it",
-        body: "Every answer choice explains why it is right or wrong. Miss a hands-on question and it returns as a fresh variant, with new subnets or shuffled choices.",
+        title: "Learn, drill, and re-prove with fresh variants",
+        body: "Every answer choice explains both why the right answer holds and why distractors fail. Miss a question and the AI rewrite engine returns a brand-new scenario with altered subnets, hosts, or rule orders so you have to actually understand the underlying concept.",
         shots: [
-          { img: learn, name: "Learn", caption: "Every objective, one lesson at a time.", alt: "Learn screen with objectives and mastery bars beside a lesson on securing computing resources" },
-          { img: review, name: "Review", caption: "Spaced repetition for the cards that are due.", alt: "Review screen with a multiple-choice question about a payment API" },
-          { img: exam, name: "Exam", caption: "A full timed simulation, scored against the pass line.", alt: "Exam simulation setup with a past result of 620" },
+          {
+            img: learn,
+            name: "Learn by objective",
+            caption: "Structured lessons mapped 1-to-1 to official exam objectives with live mastery tracking.",
+            alt: "Learn screen pairing exam objective mastery bars with a lesson on securing computing resources",
+          },
+          {
+            img: review,
+            name: "Spaced-repetition review",
+            caption: "Queues due concepts right before you forget them with instant answer rationale.",
+            alt: "Review screen presenting a multiple-choice security question about payment APIs",
+          },
+          {
+            img: exam,
+            name: "Timed exam simulation",
+            caption: "Full-length realistic exam simulation scored directly against the CompTIA pass threshold.",
+            alt: "Exam simulation setup screen displaying a previous timed run score of 620",
+          },
         ],
       },
     ],

@@ -1,32 +1,81 @@
 @import "tailwindcss";
+@import "./scrollcraft.css" layer(base);
 
+/*
+ * Design tokens — Bright architectural studio canvas + electric studio cobalt.
+ * Overrides scroll-craft base tokens without editing scrollcraft.css.
+ */
 @theme {
-  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-golos), system-ui, sans-serif;
 
-  --color-wall: #ffffff;
-  --color-ink: #121014;
-  --color-muted: #5d5862;
-  --color-edge: rgb(18 16 20 / 0.5);
-  /* The backdrop in the portrait, darkened until it reads as text on white. */
-  --color-magenta: #a3149b;
+  /* Surfaces & ink */
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eaf0f8;
+  --color-ink: #0e131f;
+  --color-muted: #4f5c73;
+  --color-line: rgb(14 19 31 / 0.11);
+  --color-line-strong: rgb(14 19 31 / 0.22);
+
+  /* Electric studio cobalt */
+  --color-accent: #1d5eff;
+  --color-accent-ink: #164bd6;
+  --color-accent-hover: #1342c2;
+  --color-accent-soft: rgb(29 94 255 / 0.09);
+
+  /* Dark hardware bezel & midnight sapphire photo ground */
+  --color-bezel: #0b1121;
+  --color-midnight: #070d1e;
+
+  /* Spacing & radius scale */
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-panel: 1.25rem;
+
+  /* Motion tokens (no bounce overshoot) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 380ms;
+  --dur-slow: 640ms;
+}
+
+:root {
+  color-scheme: light;
+  --sc-canvas: #f6f8fb;
+  --sc-surface: #ffffff;
+  --sc-ink: #0e131f;
+  --sc-ink-soft: #4f5c73;
+  --sc-accent: #1d5eff;
+  --sc-accent-ink: #ffffff;
+  --sc-font-display: var(--font-bricolage), system-ui, sans-serif;
+  --sc-font-text: var(--font-golos), system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --shadow-card: 0 1px 2px rgb(14 19 31 / 0.05), 0 14px 32px -16px rgb(14 19 31 / 0.14);
+  --shadow-lifted: 0 4px 14px -2px rgb(14 19 31 / 0.08), 0 26px 52px -18px rgb(14 19 31 / 0.22);
+  --shadow-hero: 0 8px 24px -6px rgb(9 17 40 / 0.22), 0 32px 64px -24px rgb(9 17 40 / 0.34);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-wall);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  color: var(--color-ink);
   text-wrap: balance;
 }
 
@@ -35,59 +84,219 @@ p {
 }
 
 ::selection {
-  background: var(--color-magenta);
-  color: var(--color-wall);
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-magenta);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-@utility page {
+@utility shell {
   width: 100%;
-  max-width: 100rem;
+  max-width: 82rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+  padding-inline: var(--gutter);
 }
 
-/* Two lines on a phone, one wall-wide line from 640px. */
-@utility name-size {
-  font-size: 35vw;
-  line-height: 0.82;
+/* Deep midnight-sapphire color grade for the hero stage photograph */
+.photo-grade-blue {
+  filter: contrast(1.16) saturate(1.22) brightness(0.88);
+}
 
-  @media (width >= 40rem) {
-    font-size: min(19.4vw, 19.4rem);
-    white-space: nowrap;
+/* Choreographed first-paint entrance */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@utility title-size {
-  font-size: clamp(3.75rem, 13vw, 12rem);
-  line-height: 0.85;
+.rise {
+  animation: rise-in 420ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
 }
 
-@utility head-size {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+/* Gallery frame & interactive card polish */
+.media-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-line);
+  transition:
+    box-shadow var(--dur-base) var(--ease-out-expo),
+    border-color var(--dur-fast) ease-out,
+    transform var(--dur-base) var(--ease-out-expo);
 }
 
-@utility work-size {
-  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+.media-plate-inner {
+  border-radius: calc(var(--radius-panel) - 8px);
+  overflow: hidden;
 }
 
-/* Keeps light screenshots from dissolving into the wall. A shadow, since some windows have round, transparent corners. */
-@utility frame {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 1px var(--color-edge));
+/* Gallery exhibition card driven inside scroll-craft pan rail */
+.gallery-card {
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow var(--dur-base) var(--ease-out-expo),
+    border-color var(--dur-fast) ease-out;
 }
 
-@utility link {
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+@media (hover: hover) {
+  .work-card:hover .media-plate,
+  .gallery-card:hover {
+    box-shadow: var(--shadow-lifted);
+    border-color: rgb(29 94 255 / 0.36);
+  }
 
-  &:hover {
-    color: var(--color-magenta);
+  .work-card:hover .media-plate {
+    transform: translateY(-2px);
+  }
+
+  .work-card:hover .work-media-img,
+  .gallery-card:hover .work-media-img {
+    transform: scale(1.02);
+  }
+
+  .index-list:has(.index-row:hover) .index-row:not(:hover) {
+    opacity: 0.44;
+  }
+}
+
+.index-list:has(.index-row:focus-visible) .index-row:not(:focus-visible) {
+  opacity: 0.44;
+}
+
+.index-row {
+  transition:
+    opacity var(--dur-base) var(--ease-out-expo),
+    background-color var(--dur-fast) ease-out,
+    color var(--dur-fast) ease-out;
+}
+
+.work-media-img {
+  transition: transform var(--dur-slow) var(--ease-out-expo);
+}
+
+/* Hide scrollbars on horizontal touch rails without disabling scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Next.js 16 React <ViewTransition> choreography */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: morph-soften;
+}
+
+@keyframes morph-soften {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-x: -44px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease-out-expo) both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-x: 44px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    380ms var(--ease-out-expo) both vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-x: 44px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease-out-expo) both vt-slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-x: -44px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    380ms var(--ease-out-expo) both vt-slide;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-x);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* Reduced motion guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
+  }
+
+  .media-plate,
+  .gallery-card,
+  .work-media-img,
+  .index-row {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
