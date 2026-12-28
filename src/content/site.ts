@@ -12,5 +12,5 @@ export const site = {
   soundcloud: "https://soundcloud.com/musicbydame",
   linkedin: "https://www.linkedin.com/in/emadahang/",
   description:
-    "Emad Ahang is a Chicago software engineer and music producer pursuing a career in IT. Studying for CompTIA A+ and co-producer of Kenning with Bo Hubbard.",
+    "Emad Ahang is an AI-assisted software engineer and music producer in Chicago pursuing a career in IT. Studying for CompTIA A+ and co-producer of Kenning with Bo Hubbard.",
 } as const;
