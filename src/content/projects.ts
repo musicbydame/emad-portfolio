@@ -404,12 +404,15 @@ export const projects: Project[] = [
     },
     note: "Both panels show the same sample workload in light and dark mode.",
     facts: [
-      ["Platform", "macOS 26 or later"],
+      ["Platform", "macOS 26 or later, Apple silicon"],
       ["Interface", "SwiftUI and AppKit"],
       ["History", "Last 60 minutes, held in memory"],
       ["Sampling", "Every 2 seconds while open, every 10 seconds while closed"],
     ],
-    links: [],
+    links: [
+      { label: "Download for Mac", href: "https://github.com/musicbydame/simmer/releases/latest/download/Simmer.zip" },
+      { label: "Read more on GitHub", href: "https://github.com/musicbydame/simmer" },
+    ],
     sections: [
       {
         title: "Tracking down a slowdown",

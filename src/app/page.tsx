@@ -171,6 +171,13 @@ export default function Home() {
                   </Link>{" "}
                   that syncs phone footage of my sets to the original tracks.
                 </p>
+                <h3 className="mt-8 font-display text-xl font-bold tracking-tight">IT support</h3>
+                <p className="mt-2 max-w-[50ch] leading-relaxed text-muted">
+                  I train under a senior IT administrator at a medical office in Chicago.
+                  When a Dell OptiPlex wouldn’t boot, I traced the failure through its UEFI
+                  boot order and a conflict between RAID and AHCI storage modes. I also
+                  rebuild Windows boot files to get workstations running again.
+                </p>
                 <ul aria-label="Links" className="mt-6 flex flex-wrap items-center gap-2">
                   {aboutLinks.map(({ name, url, Icon }) => (
                     <li key={name}>
