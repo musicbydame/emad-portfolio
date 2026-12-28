@@ -213,7 +213,7 @@ export const projects: Project[] = [
       },
       {
         title: "Pickup: capture everything from the master bus",
-        body: "Instead of juggling OBS, screen recordings, voice memos, and DAW bounces, Pickup sits last on your master channel as a VST3 (Ableton Live) or Audio Unit (Logic Pro). It records your screen, camera, mic, and stereo 48 kHz / 24-bit master audio in lockstep with automatic voice ducking and take markers.",
+        body: "Instead of juggling OBS, screen recordings, voice memos, and DAW bounces, Pickup sits last on your master channel as a VST3 in Ableton Live. An Audio Unit for Logic Pro is included but not yet tested in Logic itself. Pickup records your screen, camera, mic, and stereo 48 kHz / 24-bit master audio in lockstep with automatic voice ducking and take markers.",
         shots: [
           {
             img: pickupRecord,
