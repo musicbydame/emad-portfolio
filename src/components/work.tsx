@@ -99,7 +99,7 @@ export function Work({
                 {SHORT_LABEL[project.slug] ?? project.role}
               </p>
             </div>
-            <span className="pt-1 text-sm text-muted tabular-nums">{project.year}</span>
+            <span className="pt-1 text-sm whitespace-nowrap text-muted tabular-nums">{project.year}</span>
           </div>
           <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
             {onPreview ? project.spotlight : project.summary}
@@ -128,7 +128,7 @@ export function Work({
           </h3>
           <p className="mt-1 text-[0.9375rem] text-muted">{SHORT_LABEL[project.slug] ?? project.role}</p>
         </div>
-        <span className="text-sm text-muted tabular-nums">{project.year}</span>
+        <span className="text-sm whitespace-nowrap text-muted tabular-nums">{project.year}</span>
       </div>
       <div className="project-detail">
         <div>
@@ -162,7 +162,7 @@ export function WorkIndex({ items }: { items: Project[] }) {
             {project.stack}
           </span>
           <span className="inline-flex items-center justify-end gap-2 text-[0.8125rem] font-medium text-muted">
-            <span className="tabular-nums">{project.year}</span>
+            <span className="whitespace-nowrap tabular-nums">{project.year}</span>
             <ArrowUpRightIcon className="size-4 text-muted/65 transition-transform duration-(--dur-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink" />
           </span>
         </Link>

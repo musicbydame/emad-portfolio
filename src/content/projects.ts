@@ -170,18 +170,18 @@ export const projects: Project[] = [
     video: true,
     group: "Audio and music",
     year: "2026",
-    role: "Native Swift 6 reel editor & DAW capture plug-in",
+    role: "Mac reel editor and DAW recorder plug-in for producers and DJs",
     stack: "Swift 6, SwiftUI, AVFoundation, Whisper",
-    spotlight: "Sync a phone video to the studio recording, snap cuts to the beat, and generate captions right on your Mac.",
+    spotlight: "Drop in a phone clip and Syncopate finds the matching spot in your track, swaps in the clean audio, and exports a 9:16 reel with captions and beat-synced effects.",
     summary:
-      "A native macOS vertical video editor for DJs and producers that aligns raw phone clips to your studio master down to the millisecond, adds beat-snapped FX and local Whisper captions, and pairs with a DAW recorder plug-in.",
+      "A free Mac reel editor for producers and DJs. Drop in a phone clip and it finds the matching section of your track, replaces the phone audio with the clean bounce, and exports a 9:16 video for Reels, TikTok, or Shorts with captions, effects, and an opening hook.",
     intro:
-      "Studio and club phone clips look great on camera but sound muddy through a phone mic. Syncopate analyzes your clip against your bounced master audio, locks them in sync down to sub-millisecond accuracy, and gives you a fast, beat-snapped vertical timeline with stacked effect lanes and on-device Whisper transcription. Its companion DAW plug-in, Pickup, captures 1080p 60fps screen, camera, mic, and 48 kHz master audio in one take.",
+      "Phone clips from the studio or the booth usually have bad audio, while the clean bounce sits in a folder on your Mac. Syncopate watches a drop folder for new clips, matches the camera audio against your bounces, and lines up the right one to sub-millisecond accuracy. On clips over 45 seconds it also corrects the slow drift between the phone and recorder clocks. From there you trim to the beat, add captions and effects, and export at up to 4K with loudness matched to −14 or −12 LUFS. Its companion plug-in, Pickup, records your DAW screen, master audio, camera, and mic together, so those takes need no syncing.",
     highlights: [
-      "Automatic audio-to-video alignment with live BPM/match confidence, plus ±1 frame and ±1 ms manual nudge controls and Studio/Club mic bleed blending.",
-      "Beat-snapped multi-track timeline featuring 14 stackable visual effects (camera flash, zoom punch, RGB split, VHS grain) across dedicated FX lanes and 12 local Whisper caption styles.",
-      "Pickup companion VST3/AU master-bus plug-in records Ableton Live or Logic Pro at 1080p 60fps with webcam inset, Scarlett/mic input gain, automatic -12 dB voice ducking, and live take markers.",
-      "Premiere-compatible J/K/L transport shortcuts, light and dark interface modes, and FCPXML timeline export into Final Cut Pro, DaVinci Resolve, or Premiere Pro.",
+      "Finds where a clip sits in the full track and links the clean audio on its own. You can still nudge by ±1 ms or ±1 frame, and Club mode blends some room sound back in for live sets.",
+      "Detects BPM from 85 to 175 and the drop, snaps trims to the beat, and suggests up to three highlight cuts. Multicam Beat-Cut switches between 2 to 4 camera angles in time with the track.",
+      "Transcribes captions on the Mac with Apple Speech or Whisper in 12 animated styles, and stacks 14 effects, including zoom punch, RGB split, and VHS grain, on their own timeline lanes.",
+      "Reframes 16:9 footage to 9:16 by following faces and people, exports up to three hook variants for Trial Reels, and sends FCPXML to Final Cut Pro, DaVinci Resolve, or Premiere Pro.",
     ],
     cover: {
       img: syncDark,
@@ -305,13 +305,13 @@ export const projects: Project[] = [
     video: true,
     group: "Operations and IT",
     year: "2026",
-    role: "Offline-first IT certification trainer (co-created with Bo Hubbard)",
+    role: "Offline IT certification trainer, co-produced with Bo Hubbard",
     stack: "Tauri 2, React 19, TypeScript, SQLite",
-    spotlight: "Practice troubleshooting, reading logs, and configuring firewalls offline. I wrote the A+ course and built the missed-question review feature.",
+    spotlight: "Co-produced with Bo Hubbard. Practice troubleshooting, reading logs, and configuring firewalls offline. I wrote the A+ course and built the missed-question review feature.",
     summary:
-      "An open-source, offline-first desktop app co-created with Bo Hubbard for CompTIA Security+, A+, and Network+ that trains real hands-on PBQs like firewall rules and log triage, scores readiness by exam domain, and rewrites missed questions.",
+      "An open-source, offline-first desktop app co-produced with Bo Hubbard for CompTIA Security+, A+, and Network+ that trains real hands-on PBQs like firewall rules and log triage, scores readiness by exam domain, and rewrites missed questions.",
     intro:
-      "Most IT exam prep tools train you to memorize multiple-choice phrasing rather than do the job. Co-created with Bo Hubbard, Kenning is a free, open-source macOS and Windows desktop app built on Tauri 2, React 19, and SQLite with zero accounts or cloud lock-in. It drills authentic performance-based questions (PBQs)—writing ordered DMZ firewall rules, diagnosing logs, and sequencing incident response—while estimating your score against the 750 pass mark and regenerating fresh variants of every question you miss.",
+      "Most IT exam prep tools train you to memorize multiple-choice phrasing rather than do the job. Co-produced with Bo Hubbard, Kenning is a free, open-source macOS and Windows desktop app built on Tauri 2, React 19, and SQLite with zero accounts or cloud lock-in. It drills authentic performance-based questions (PBQs)—writing ordered DMZ firewall rules, diagnosing logs, and sequencing incident response—while estimating your score against the 750 pass mark and regenerating fresh variants of every question you miss.",
     highlights: [
       "Hands-on Performance-Based Questions (PBQs) for Security+ (SY0-701), A+, and Network+ including top-to-bottom firewall ACL builders, network troubleshooting, and log analysis.",
       "Readiness & Domain Mastery engine estimates your score range against the 750 pass line and pinpoints the exact weighted exam domain costing the most points.",
@@ -323,7 +323,7 @@ export const projects: Project[] = [
       alt: "Kenning Practice screen showing a hands-on Security+ DMZ firewall rule PBQ with interactive allow/deny rows and question queue",
     },
     facts: [
-      ["Co-creator", "Bo Hubbard — I authored the A+ course and AI missed-question rewrite system"],
+      ["Co-produced with", "Bo Hubbard. I authored the A+ course and AI missed-question rewrite system"],
       ["Platforms", "macOS and Windows (offline-first, no account required)"],
       ["License", "Free and open source"],
       ["Stack", "Tauri 2, React 19, TypeScript, SQLite"],
@@ -331,6 +331,7 @@ export const projects: Project[] = [
     links: [
       { label: "Download Kenning", href: "https://github.com/bubb4rd/kenning/releases/latest" },
       { label: "Source on GitHub", href: "https://github.com/bubb4rd/kenning" },
+      { label: "Bo Hubbard’s website", href: "https://bohubbard.xyz" },
     ],
     sections: [
       {
@@ -493,7 +494,7 @@ export const projects: Project[] = [
     slug: "dame",
     title: "DAME",
     group: "Audio and music",
-    year: "2025–26",
+    year: "2024–present",
     role: "House producer and DJ project",
     stack: "Next.js, Tailwind CSS, Motion, Ableton",
     spotlight: "Chicago club sets at Cermak Hall, Concord Music Hall, PRYSM, Sound-Bar, and Spybar, plus musicbydame.com for releases, bookings, and software.",
