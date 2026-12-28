@@ -30,6 +30,8 @@ import stageBlue from "@media/music-by-dame/stage-blue.webp";
 import dig from "@media/phrasewax/dig.webp";
 import loop from "@media/phrasewax/loop.webp";
 import wax from "@media/phrasewax/wax.webp";
+import simmerGlass from "@media/simmer/glass.jpg";
+import simmerThread from "@media/simmer/thread.jpg";
 import pickupRecord from "@media/syncopate/pickup-record.webp";
 import pickupSend from "@media/syncopate/pickup-send.webp";
 import syncDark from "@media/syncopate/sync-dark.webp";
@@ -47,13 +49,15 @@ export type Project = {
   year: string;
   role: string;
   stack: string;
-  /** Concise, concrete gallery card description. */
+  spotlight: string;
   summary: string;
   /** Full technical lead for detail views and case study header. */
   intro: string;
   /** Concrete engineering & product highlights shown in gallery detail view. */
   highlights: string[];
   cover: Shot;
+  /** Set when public/media/<slug>/intro.mp4 exists. */
+  video?: true;
   /** Shown under the cover when a screenshot needs explaining. */
   note?: string;
   facts: [term: string, detail: string][];
@@ -66,10 +70,12 @@ export const projects: Project[] = [
   {
     slug: "chained-up-audio",
     title: "Chained Up Audio",
+    video: true,
     group: "Audio and music",
     year: "2026",
     role: "C++17 / JUCE plug-in suite & macOS Hub",
     stack: "C++17, JUCE, Tauri, React",
+    spotlight: "Seven C++ Mac plug-ins for producers covering resonance, low-end phase and glue, transients, risers, vocal warping, and sample digging.",
     summary:
       "Seven real-time AU/VST3 plug-ins built in C++17 and JUCE for club low end, resonance control, vocal warping, and sample browsing, shipped via a native macOS Audio Hub.",
     intro:
@@ -161,10 +167,12 @@ export const projects: Project[] = [
   {
     slug: "syncopate",
     title: "Syncopate",
+    video: true,
     group: "Audio and music",
     year: "2026",
     role: "Native Swift 6 reel editor & DAW capture plug-in",
     stack: "Swift 6, SwiftUI, AVFoundation, Whisper",
+    spotlight: "Sync a phone video to the studio recording, snap cuts to the beat, and generate captions right on your Mac.",
     summary:
       "A native macOS vertical video editor for DJs and producers that aligns raw phone clips to your studio master down to the millisecond, adds beat-snapped FX and local Whisper captions, and pairs with a DAW recorder plug-in.",
     intro:
@@ -240,10 +248,12 @@ export const projects: Project[] = [
   {
     slug: "phrasewax",
     title: "Phrasewax",
+    video: true,
     group: "Audio and music",
     year: "2026",
     role: "Rust & Tauri 2 crate-digging desktop app",
     stack: "Rust, Tauri 2, Python, librosa, SQLite",
+    spotlight: "Dig through disco, soul, and early house records. Find the key and tempo locally, then drag a loop straight into your session.",
     summary:
       "A local-first macOS sample digger built with Rust, Tauri 2, and librosa that shuffles obscure disco, soul, funk, and early house cuts from YouTube, measures BPM and key on-device, and drags beat-snapped loops straight into your DAW.",
     intro:
@@ -290,163 +300,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "music-by-dame",
-    title: "Music by Dame",
-    group: "Audio and music",
-    year: "2025–26",
-    role: "Electronic music artist project & web platform",
-    stack: "Next.js, Tailwind CSS, Motion, Ableton",
-    summary:
-      "Stripped-back, bassline-driven Chicago tech house released on Glitchd Records, Divided Souls, and Decypher Digital, live club sets across Chicago, and the custom Next.js platform uniting releases, bookings, services, and software.",
-    intro:
-      "I produce and DJ dark, stripped-back tech house built for club sound systems under the name Dame. Since 2025 I have released over ten label records and free downloads, played direct support across Chicago's premier rooms, and designed and engineered musicbydame.com from scratch as a unified home for releases, show bookings, mixing/mastering services, 1-on-1 Ableton lessons, and my audio software.",
-    highlights: [
-      "10+ releases since 2025 across Glitchd Records, Divided Souls, and Decypher Digital, including Feel The Static EP, Spine, Concentrate (with L3XX), and Rebirth EP.",
-      "Direct support sets for Layton Giordani, HNTR, and Devault at Cermak Hall, PRYSM, Spybar, Sound-Bar, and Concord Music Hall.",
-      "Custom Next.js + Tailwind + Motion artist platform unifying discography, show archives, studio mixing/mastering intake, Ableton coaching, and plug-in distribution.",
-      "Visual identity built around dark club acoustics, high-contrast condensed display typography, and live warehouse footage masked directly inside the DAME wordmark.",
-    ],
-    cover: {
-      img: clubCrowd,
-      alt: "Dame behind the DJ decks with arm raised in a packed Chicago club lit in purple",
-    },
-    facts: [
-      ["Labels", "Glitchd Records, Divided Souls, Decypher Digital"],
-      ["Direct support", "Layton Giordani, HNTR, Devault"],
-      ["Chicago rooms", "Cermak Hall, PRYSM, Spybar, Sound-Bar, Concord Music Hall"],
-      ["Web platform", "Next.js, Tailwind CSS, Motion"],
-    ],
-    links: [
-      { label: "Visit musicbydame.com", href: "https://www.musicbydame.com" },
-      { label: "Listen on Spotify", href: "https://open.spotify.com/artist/2GJVeHMOqNr5jSYCIqSAXb" },
-      { label: "SoundCloud", href: "https://soundcloud.com/musicbydame" },
-    ],
-    sections: [
-      {
-        title: "Live in Chicago",
-        body: "Opening, direct support, and closing sets across Chicago's warehouse and club circuit, from a sold-out Serum night at PRYSM to closing Sound-Bar alongside Westend.",
-        shots: [
-          {
-            img: spybar,
-            name: "Spybar",
-            caption: "Behind the booth at Spybar in River North.",
-            alt: "Dame with both arms raised behind the CDJs at Spybar",
-          },
-          {
-            img: stageBlue,
-            name: "Warehouse floor",
-            caption: "Facing a packed Chicago warehouse room bathed in blue stage lighting.",
-            alt: "Dame behind the DJ booth facing a full warehouse crowd under electric blue light",
-          },
-        ],
-      },
-      {
-        title: "Selected discography",
-        body: "Ten-plus releases since 2025 focused on heavy sub-bass weight, tight percussive grooves, and club-tested dynamics.",
-        shots: [
-          { img: feelTheStatic, name: "Feel The Static", caption: "EP on Glitchd Records (2026).", alt: "Feel The Static EP artwork" },
-          { img: spine, name: "Spine", caption: "Single on Decypher Digital (2026).", alt: "Spine single artwork" },
-          { img: concentrate, name: "Concentrate", caption: "Single with L3XX on Divided Souls (2026).", alt: "Concentrate single artwork" },
-          { img: rebirth, name: "Rebirth", caption: "EP on Glitchd Records (2025).", alt: "Rebirth EP artwork" },
-        ],
-      },
-      {
-        title: "The web platform",
-        body: "Designed and engineered as one codebase covering discography, live shows, mixing and mastering bookings, Ableton lessons, and audio software releases.",
-        shots: [
-          {
-            img: siteHome,
-            name: "Home stage",
-            caption: "The DAME wordmark acts as an animated window onto live blue-lit club footage.",
-            alt: "musicbydame.com home page with club footage masked inside the DAME wordmark",
-          },
-          {
-            img: siteMusic,
-            name: "Discography",
-            caption: "Full release catalog highlighting the newest record up front with direct streaming links.",
-            alt: "Discography view on musicbydame.com featuring Flower In A Hurricane",
-          },
-          {
-            img: siteProducts,
-            name: "Software showcase",
-            caption: "Live interactive product presentation for the Chained Up Audio plug-in suite.",
-            alt: "Products page on musicbydame.com showcasing Velvet and companion audio plug-ins",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "dame-terminal",
-    title: "Dame Terminal",
-    group: "Operations and IT",
-    year: "2026",
-    role: "Native Swift 6 artist operations dashboard & MCP server",
-    stack: "Swift 6, SwiftUI, Node MCP, Metricool, Songstats",
-    summary:
-      "A private native macOS command center and menu bar app that consolidates Instagram/TikTok analytics, Songstats streaming data, Gmail booking extraction, finances, and a local Node MCP server into one daily snapshot.",
-    intro:
-      "Managing an active music project normally means checking Metricool, Songstats, Gmail, Google Sheets, calendars, and task lists across half a dozen browser tabs. Dame Terminal pulls every data source into one fast native macOS app built with Swift 6 and SwiftUI, opening directly to today's highest-priority focus, KPIs, and actionable tasks—backed by a local Node MCP server so AI tools can inspect and update the same state.",
-    highlights: [
-      "Daily resilient snapshot pipeline syncs Metricool, Songstats, Google Sheets, and Gmail into one local store; if an API flakes, the last verified snapshot stays live without blank states.",
-      "Dedicated Instagram and Reel Intel analytics compare daily reach on reel-posting days versus non-reel days, track 2027 follower/reel pace targets, and surface peak audience hours.",
-      "Automated Gmail booking parser extracts show inquiries into an approval inbox; confirming a show propagates dates, fees, and statuses straight to the schedule, calendar, and finance sheet.",
-      "Built-in Node MCP server and quick command bar let AI assistants read streaming stats, review inbox bookings, and manage weekly studio tasks directly.",
-    ],
-    cover: {
-      img: dtHome,
-      alt: "Dame Terminal home dashboard showing Today's Focus, four key music/social metrics, weekly checklist, and live to-do list",
-    },
-    note: "Private revenue, tasks, and booking figures are blurred because this dashboard runs on live personal data.",
-    facts: [
-      ["Audience", "Private internal tool (not distributed publicly)"],
-      ["Platform", "macOS 15+ native app + menu bar summary"],
-      ["Integrations", "Metricool, Songstats, Google Sheets, Gmail"],
-      ["Architecture", "Swift 6 & SwiftUI client, local Node MCP server"],
-    ],
-    links: [],
-    sections: [
-      {
-        title: "One resilient daily snapshot",
-        body: "Every view reads from a single synced local snapshot rebuilt on schedule or on demand. Social reach, reel cadence, listener growth, and track rankings stay instant and offline-capable.",
-        shots: [
-          {
-            img: dtInstagram,
-            name: "Instagram & Reel Intel",
-            caption:
-              "Tracks 2027 growth goals, daily reach curves, reel-day vs. rest-day lift comparisons, and peak audience posting windows pulled from Metricool.",
-            alt: "Instagram analytics dashboard comparing daily reach, reel cadence goals, and reel-day lift",
-          },
-          {
-            img: dtReleases,
-            name: "Releases & streaming",
-            caption:
-              "Aggregates cross-platform listeners, cumulative streams, and top-performing catalog tracks via Songstats.",
-            alt: "Releases screen showing listener trends and ranked track performance",
-          },
-        ],
-      },
-      {
-        title: "Inbox-to-calendar booking pipeline",
-        body: "Incoming booking threads are detected in Gmail and staged for one-click approval. Confirmed dates automatically update the live show ledger, calendar, and money tracker—and are queryable through the local MCP server.",
-        shots: [
-          {
-            img: dtShows,
-            name: "Shows & booking ledger",
-            caption: "Confirmed and played dates tracked end-to-end with venue, status, and fee sync.",
-            alt: "Shows and booking ledger listing played dates and statuses",
-          },
-        ],
-      },
-    ],
-  },
-  {
     slug: "kenning",
     title: "Kenning",
+    video: true,
     group: "Operations and IT",
     year: "2026",
     role: "Offline-first IT certification trainer (co-created with Bo Hubbard)",
     stack: "Tauri 2, React 19, TypeScript, SQLite",
+    spotlight: "Practice troubleshooting, reading logs, and configuring firewalls offline. I wrote the A+ course and built the missed-question review feature.",
     summary:
       "An open-source, offline-first desktop app co-created with Bo Hubbard for CompTIA Security+, A+, and Network+ that trains real hands-on PBQs like firewall rules and log triage, scores readiness by exam domain, and rewrites missed questions.",
     intro:
@@ -513,6 +374,205 @@ export const projects: Project[] = [
             name: "Timed exam simulation",
             caption: "Full-length realistic exam simulation scored directly against the CompTIA pass threshold.",
             alt: "Exam simulation setup screen displaying a previous timed run score of 620",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "simmer",
+    title: "Simmer",
+    video: true,
+    group: "Operations and IT",
+    year: "2026",
+    role: "Native macOS menu bar utility",
+    stack: "Swift 6, SwiftUI, AppKit",
+    spotlight: "See which AI coding session is slowing down your Mac. Pause a build or stop a test run while keeping the conversation open.",
+    summary:
+      "Simmer tracks the CPU, memory, and GPU resources that AI coding agents use on your Mac, including the work they launch in the background.",
+    intro:
+      "A coding agent can look idle while eight test workers it started are busy. I built Simmer to trace that work back to the agent, project, or thread that started it. From the menu bar, you can see what’s running and decide which tasks to slow down, pause, or stop.",
+    highlights: [
+      "Three gauges compare the agents’ share of CPU, memory, and GPU usage with the rest of the Mac.",
+      "A minute-by-minute CPU history helps trace spikes that ended before you opened the panel.",
+      "Simmer flags processes that keep running after their original agent exits.",
+    ],
+    cover: {
+      img: simmerGlass,
+      alt: "Simmer’s dark and light menu bar panels with resource gauges, an hour of CPU activity, and threads ranked by usage",
+    },
+    note: "Both panels show the same sample workload in light and dark mode.",
+    facts: [
+      ["Platform", "macOS 26 or later"],
+      ["Interface", "SwiftUI and AppKit"],
+      ["History", "Last 60 minutes, held in memory"],
+      ["Sampling", "Every 2 seconds while open, every 10 seconds while closed"],
+    ],
+    links: [],
+    sections: [
+      {
+        title: "Tracking down a slowdown",
+        body: "Expanding a thread separates the agent from the processes it started. In this example, the agent itself uses just 2% of the CPU. Eight test workers account for 38%. Stopping those tests leaves the chat and video encoder running.",
+        shots: [
+          {
+            img: simmerThread,
+            name: "Thread details",
+            alt: "An expanded reel-editor thread separates eight Vitest workers, Claude, and FFmpeg with controls for each",
+            caption: "An early panel design showing the individual processes behind one thread’s CPU usage.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "dame-terminal",
+    title: "Dame Terminal",
+    group: "Operations and IT",
+    year: "2026",
+    role: "Native Swift 6 artist operations dashboard & MCP server",
+    stack: "Swift 6, SwiftUI, Node MCP, Metricool, Songstats",
+    spotlight: "My private dashboard pulls booking emails, show dates, and streaming numbers together so I can plan the day from the menu bar.",
+    summary:
+      "A private native macOS command center and menu bar app that consolidates Instagram/TikTok analytics, Songstats streaming data, Gmail booking extraction, finances, and a local Node MCP server into one daily snapshot.",
+    intro:
+      "Managing an active music project normally means checking Metricool, Songstats, Gmail, Google Sheets, calendars, and task lists across half a dozen browser tabs. Dame Terminal pulls every data source into one fast native macOS app built with Swift 6 and SwiftUI, opening directly to today's highest-priority focus, KPIs, and actionable tasks—backed by a local Node MCP server so AI tools can inspect and update the same state.",
+    highlights: [
+      "Daily resilient snapshot pipeline syncs Metricool, Songstats, Google Sheets, and Gmail into one local store; if an API flakes, the last verified snapshot stays live without blank states.",
+      "Dedicated Instagram and Reel Intel analytics compare daily reach on reel-posting days versus non-reel days, track 2027 follower/reel pace targets, and surface peak audience hours.",
+      "Automated Gmail booking parser extracts show inquiries into an approval inbox; confirming a show propagates dates, fees, and statuses straight to the schedule, calendar, and finance sheet.",
+      "Built-in Node MCP server and quick command bar let AI assistants read streaming stats, review inbox bookings, and manage weekly studio tasks directly.",
+    ],
+    cover: {
+      img: dtHome,
+      alt: "Dame Terminal home dashboard showing Today's Focus, four key music/social metrics, weekly checklist, and live to-do list",
+    },
+    note: "Private revenue, tasks, and booking figures are blurred because this dashboard runs on live personal data.",
+    facts: [
+      ["Audience", "Private internal tool (not distributed publicly)"],
+      ["Platform", "macOS 15+ native app + menu bar summary"],
+      ["Integrations", "Metricool, Songstats, Google Sheets, Gmail"],
+      ["Architecture", "Swift 6 & SwiftUI client, local Node MCP server"],
+    ],
+    links: [],
+    sections: [
+      {
+        title: "One resilient daily snapshot",
+        body: "Every view reads from a single synced local snapshot rebuilt on schedule or on demand. Social reach, reel cadence, listener growth, and track rankings stay instant and offline-capable.",
+        shots: [
+          {
+            img: dtInstagram,
+            name: "Instagram & Reel Intel",
+            caption:
+              "Tracks 2027 growth goals, daily reach curves, reel-day vs. rest-day lift comparisons, and peak audience posting windows pulled from Metricool.",
+            alt: "Instagram analytics dashboard comparing daily reach, reel cadence goals, and reel-day lift",
+          },
+          {
+            img: dtReleases,
+            name: "Releases & streaming",
+            caption:
+              "Aggregates cross-platform listeners, cumulative streams, and top-performing catalog tracks via Songstats.",
+            alt: "Releases screen showing listener trends and ranked track performance",
+          },
+        ],
+      },
+      {
+        title: "Inbox-to-calendar booking pipeline",
+        body: "Incoming booking threads are detected in Gmail and staged for one-click approval. Confirmed dates automatically update the live show ledger, calendar, and money tracker—and are queryable through the local MCP server.",
+        shots: [
+          {
+            img: dtShows,
+            name: "Shows & booking ledger",
+            caption: "Confirmed and played dates tracked end-to-end with venue, status, and fee sync.",
+            alt: "Shows and booking ledger listing played dates and statuses",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "dame",
+    title: "DAME",
+    group: "Audio and music",
+    year: "2025–26",
+    role: "House producer and DJ project",
+    stack: "Next.js, Tailwind CSS, Motion, Ableton",
+    spotlight: "Chicago club sets at Cermak Hall, Concord Music Hall, PRYSM, Sound-Bar, and Spybar, plus musicbydame.com for releases, bookings, and software.",
+    summary:
+      "House producer and DJ project based in Chicago—stripped-back, bassline-driven tech house released on Glitchd Records, Divided Souls, and Decypher Digital, live club sets across Chicago, and the custom Next.js platform at musicbydame.com.",
+    intro:
+      "I produce and DJ dark, stripped-back tech house built for club sound systems under the name DAME. Since 2025 I have released over ten label records and free downloads, played across Chicago's top rooms (Cermak Hall, Concord Music Hall, PRYSM, Sound-Bar, and Spybar), and designed and engineered musicbydame.com from scratch as a unified home for releases, show bookings, mixing/mastering services, 1-on-1 Ableton lessons, and my audio software.",
+    highlights: [
+      "10+ releases since 2025 across Glitchd Records, Divided Souls, and Decypher Digital, including Feel The Static EP, Spine, Concentrate (with L3XX), and Rebirth EP.",
+      "Live club and warehouse sets across Chicago—ordered by room capacity: Cermak Hall, Concord Music Hall, PRYSM, Sound-Bar, and Spybar—supporting Layton Giordani, OMNOM, HNTR, Westend, and Devault.",
+      "Custom Next.js + Tailwind + Motion artist platform at musicbydame.com uniting discography, show archives, studio mixing/mastering intake, Ableton coaching, and plug-in distribution.",
+      "Visual identity built around dark club acoustics, high-contrast condensed display typography, and live warehouse footage masked directly inside the DAME wordmark.",
+    ],
+    cover: {
+      img: clubCrowd,
+      alt: "Dame behind the DJ decks with arm raised in a packed Chicago club lit in purple",
+    },
+    facts: [
+      ["Venues played", "Cermak Hall, Concord Music Hall, PRYSM, Sound-Bar, Spybar"],
+      ["Direct support", "Layton Giordani, OMNOM, HNTR, Devault"],
+      ["Labels", "Glitchd Records, Divided Souls, Decypher Digital"],
+      ["Web platform", "Next.js, Tailwind CSS, Motion"],
+    ],
+    links: [
+      { label: "musicbydame.com", href: "https://www.musicbydame.com" },
+      { label: "Spotify", href: "https://open.spotify.com/artist/2GJVeHMOqNr5jSYCIqSAXb" },
+      { label: "SoundCloud", href: "https://soundcloud.com/musicbydame" },
+      { label: "Instagram", href: "https://www.instagram.com/musicbydame" },
+    ],
+    sections: [
+      {
+        title: "Live in Chicago",
+        body: "Opening, direct support, and closing sets across Chicago's warehouse and club circuit—from Cermak Hall and Concord Music Hall to PRYSM, Sound-Bar, and Spybar.",
+        shots: [
+          {
+            img: spybar,
+            name: "Spybar",
+            caption: "Behind the booth at Spybar in River North.",
+            alt: "Dame with both arms raised behind the CDJs at Spybar",
+          },
+          {
+            img: stageBlue,
+            name: "Warehouse floor",
+            caption: "Facing a packed Chicago warehouse room bathed in blue stage lighting.",
+            alt: "Dame behind the DJ booth facing a full warehouse crowd under electric blue light",
+          },
+        ],
+      },
+      {
+        title: "Selected discography",
+        body: "Ten-plus releases since 2025 focused on heavy sub-bass weight, tight percussive grooves, and club-tested dynamics.",
+        shots: [
+          { img: feelTheStatic, name: "Feel The Static", caption: "EP on Glitchd Records (2026).", alt: "Feel The Static EP artwork" },
+          { img: spine, name: "Spine", caption: "Single on Decypher Digital (2026).", alt: "Spine single artwork" },
+          { img: concentrate, name: "Concentrate", caption: "Single with L3XX on Divided Souls (2026).", alt: "Concentrate single artwork" },
+          { img: rebirth, name: "Rebirth", caption: "EP on Glitchd Records (2025).", alt: "Rebirth EP artwork" },
+        ],
+      },
+      {
+        title: "The web platform",
+        body: "Designed and engineered as one codebase covering discography, live shows, mixing and mastering bookings, Ableton lessons, and audio software releases.",
+        shots: [
+          {
+            img: siteHome,
+            name: "Home stage",
+            caption: "The DAME wordmark acts as an animated window onto live blue-lit club footage.",
+            alt: "musicbydame.com home page with club footage masked inside the DAME wordmark",
+          },
+          {
+            img: siteMusic,
+            name: "Discography",
+            caption: "Full release catalog highlighting the newest record up front with direct streaming links.",
+            alt: "Discography view on musicbydame.com featuring Flower In A Hurricane",
+          },
+          {
+            img: siteProducts,
+            name: "Software showcase",
+            caption: "Live interactive product presentation for the Chained Up Audio plug-in suite.",
+            alt: "Products page on musicbydame.com showcasing Velvet and companion audio plug-ins",
           },
         ],
       },

@@ -9,9 +9,11 @@ import {
   CheckIcon,
   CopyIcon,
   GitHubIcon,
+  GlobeIcon,
   InstagramIcon,
   LinkedInIcon,
   MailIcon,
+  SoundCloudIcon,
   SpotifyIcon,
 } from "@/components/icons";
 import { site } from "@/content/site";
@@ -20,57 +22,47 @@ export function Header() {
   const pathname = usePathname();
   const isWork = pathname === "/work" || pathname.startsWith("/work/");
 
-  const navLinkClass = (active: boolean) =>
-    `relative inline-flex min-h-11 items-center px-2 text-[0.9375rem] font-medium transition-colors duration-(--dur-fast) ${
-      active
-        ? "text-accent-ink after:absolute after:inset-x-2 after:bottom-2.5 after:h-0.5 after:bg-accent"
-        : "text-muted hover:text-ink"
-    }`;
-
   return (
-    /* tells-ok: glass sticky top bar scrolls directly over live content */
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="sticky top-0 z-40 border-b border-line bg-canvas/88 backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-md"
     >
-      <div className="shell flex h-16 items-center justify-between gap-4">
+      <div className="shell flex h-16 items-center gap-5">
         <Link
           href="/"
           transitionTypes={["nav-back"]}
-          className="group inline-flex min-h-11 items-center text-ink"
+          aria-label={`${site.name} home`}
+          title={`${site.name} — Home`}
+          className="group inline-flex size-11 items-center justify-center rounded-control border border-transparent text-ink transition-[color,background-color,border-color,box-shadow,transform] duration-(--dur-fast) hover:border-line hover:bg-surface hover:shadow-[0_1px_2px_rgb(14_19_31/0.06)] active:scale-[0.97]"
         >
-          <span className="font-display text-[1.1875rem] font-extrabold tracking-[-0.04em] uppercase transition-colors duration-(--dur-fast) group-hover:text-accent-ink">
-            {site.name}
-            <span className="text-accent">.</span>
-          </span>
+          <svg viewBox="16 40 224 176" fill="currentColor" className="h-[1.625rem] w-auto" aria-hidden="true">
+            <path d="M16 40h139l-27.42 47-5-12H77L50 67l18 18v27h45l-18.67 32H68v27l-18 18 27-8h63l15-15v50H16l15-16V56Z" />
+            <path d="M166 40h74l-16 16v46h-37V72l-57.75 99H89.58Z" />
+            <path d="M224 121v79l16 16h-68l15-16v-42Z" />
+            <path
+              className="fill-accent transition-colors duration-(--dur-fast) group-hover:fill-accent-hover"
+              d="M174.17 112H220l-32 32h-32.5Z"
+            />
+          </svg>
         </Link>
+        <ChicagoClock className="hidden border-l border-line-strong pl-5 text-sm text-muted sm:inline" />
 
-        <nav aria-label="Main" className="flex items-center gap-2 sm:gap-5">
+        <nav aria-label="Main" className="ml-auto flex items-center gap-5 text-[0.9375rem] font-medium sm:gap-9">
           <Link
-            href="/work"
+            href={pathname === "/" ? "/#work" : "/work"}
             aria-current={isWork ? "page" : undefined}
-            className={navLinkClass(isWork)}
+            className="inline-flex min-h-11 items-center hover:text-accent-ink aria-[current]:text-accent-ink"
           >
             Work
           </Link>
-          <Link href="/#about" className={navLinkClass(false)}>
+          <Link href="/#about" className="inline-flex min-h-11 items-center hover:text-accent-ink">
             About
           </Link>
-          <a href={`mailto:${site.email}`} className={`${navLinkClass(false)} sm:hidden`}>
-            Email
+          <a href="#contact" className="inline-flex min-h-11 items-center gap-1 hover:text-accent-ink">
+            Contact
+            <ArrowUpRightIcon className="size-4" />
           </a>
         </nav>
-
-        <div className="hidden items-center gap-5 sm:flex">
-          <ChicagoClock className="hidden text-[0.8125rem] font-medium text-muted md:inline" />
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[0.875rem] font-medium text-surface transition-colors duration-(--dur-fast) hover:bg-accent"
-          >
-            <MailIcon className="size-4" />
-            Email me
-          </a>
-        </div>
       </div>
     </header>
   );
@@ -113,10 +105,10 @@ function CopyEmailButton() {
 
 export function Footer() {
   const linkClass =
-    "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-muted transition-colors duration-(--dur-fast) hover:text-accent-ink";
+    "inline-flex min-h-11 items-center gap-2 rounded-control px-2.5 text-[0.9375rem] font-medium text-muted transition-[color,background-color] duration-(--dur-fast) hover:bg-accent-soft/70 hover:text-accent-ink";
 
   return (
-    <footer className="mt-24 border-t border-line bg-surface md:mt-32">
+    <footer id="contact" className="mt-24 scroll-mt-20 border-t border-line bg-surface md:mt-32">
       <div className="shell py-14 md:py-20">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -135,7 +127,7 @@ export function Footer() {
             </div>
           </div>
 
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <ul className="-mx-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <li>
               <Link href="/work" className={linkClass}>
                 All work
@@ -155,8 +147,8 @@ export function Footer() {
             </li>
             <li>
               <a href={site.music} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                Music by Dame
-                <ArrowUpRightIcon className="size-3.5" />
+                <GlobeIcon className="size-4" />
+                musicbydame.com
               </a>
             </li>
             <li>
@@ -173,8 +165,8 @@ export function Footer() {
             </li>
             <li>
               <a href={site.soundcloud} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <SoundCloudIcon className="size-4" />
                 SoundCloud
-                <ArrowUpRightIcon className="size-3.5" />
               </a>
             </li>
           </ul>

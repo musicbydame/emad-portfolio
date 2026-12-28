@@ -12,7 +12,7 @@ export const site = {
   soundcloud: "https://soundcloud.com/musicbydame",
   linkedin: "https://www.linkedin.com/in/emadahang/",
   description:
-    "Software builder and electronic music producer in Chicago, also involved in IT and IT training.",
+    "Emad Ahang is a Chicago software engineer and music producer pursuing a career in IT. He holds CompTIA A+ certification and co-created Kenning.",
 } as const;
 
 export const capabilities = [

@@ -22,7 +22,9 @@ export function CaseStudyGallery({
   cover,
   note,
   sections,
+  children,
 }: {
+  children: React.ReactNode;
   slug: string;
   cover: ShotItem;
   note?: string;
@@ -43,6 +45,7 @@ export function CaseStudyGallery({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeShotIds, setActiveShotIds] = useState<Record<string, string>>({});
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const openLightbox = (index: number, trigger: HTMLButtonElement | null) => {
@@ -57,17 +60,16 @@ export function CaseStudyGallery({
     });
   };
 
-  // Keyboard navigation + body scroll lock while lightbox is open
+  const isOpen = lightboxIndex !== null;
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isOpen) return;
+    dialogRef.current?.showModal();
     closeButtonRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeLightbox();
-      } else if (e.key === "ArrowRight") {
+      if (e.key === "ArrowRight") {
         setLightboxIndex((curr) => (curr === null ? null : (curr + 1) % allShots.length));
       } else if (e.key === "ArrowLeft") {
         setLightboxIndex((curr) =>
@@ -81,7 +83,7 @@ export function CaseStudyGallery({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxIndex, allShots.length]);
+  }, [isOpen, allShots.length]);
 
   // Track which shot in each multi-shot section is closest to viewport focus
   useEffect(() => {
@@ -134,8 +136,10 @@ export function CaseStudyGallery({
         {note ? <p className="mt-3 text-[0.875rem] text-muted">{note}</p> : null}
       </div>
 
+      {children}
+
       {/* Sticky Split-Screen Chapters */}
-      <div className="mt-20 space-y-24 md:mt-28 md:space-y-32">
+      <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
         {sections.map((section, sectionIdx) => {
           const startIdx = sectionStarts[sectionIdx] ?? 1;
           const namedShots = section.shots.filter((s) => Boolean(s.name));
@@ -173,7 +177,8 @@ export function CaseStudyGallery({
                           <li key={id}>
                             <a
                               href={`#${encodeURIComponent(id)}`}
-                              className={`block rounded-md px-2.5 py-1.5 text-[0.875rem] font-medium transition-colors duration-(--dur-fast) ${
+                              aria-current={isActive ? "location" : undefined}
+                              className={`block rounded-md px-2.5 py-3 text-[0.875rem] font-medium transition-colors duration-(--dur-fast) ${
                                 isActive
                                   ? "bg-accent-soft text-accent-ink"
                                   : "text-muted hover:text-ink"
@@ -238,11 +243,11 @@ export function CaseStudyGallery({
 
       {/* Lightbox Modal */}
       {lightboxIndex !== null ? (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialogRef}
+          onCancel={closeLightbox}
           aria-label="Image viewer"
-          className="fixed inset-0 z-50 flex flex-col bg-ink/90 p-4 sm:p-6 md:p-8"
+          className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-ink/90 open:flex p-4 sm:p-6 md:p-8"
           onClick={closeLightbox}
         >
           <div
@@ -314,7 +319,7 @@ export function CaseStudyGallery({
               {allShots[lightboxIndex].caption}
             </p>
           ) : null}
-        </div>
+        </dialog>
       ) : null}
     </>
   );

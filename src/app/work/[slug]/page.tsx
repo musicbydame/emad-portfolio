@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { CaseStudyGallery } from "@/components/case-study-gallery";
+import { ProjectIntro } from "@/components/project-intro";
 import { Header } from "@/components/chrome";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
 import { projects } from "@/content/projects";
 
 export const dynamicParams = false;
@@ -17,7 +18,8 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug)!;
-  return { title: p.title, description: p.summary };
+  const title = p.slug === "dame" ? `${p.title} — ${p.role}` : p.title;
+  return { title, description: p.summary };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -43,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         }}
         default="none"
       >
-        <main id="main" className="shell pt-8 pb-8 md:pt-12">
+        <main id="main" className="shell pt-4 pb-8">
           <div className="rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Link
               href="/work"
@@ -54,13 +56,22 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               All work
             </Link>
 
+            {p.video ? (
+              <div className="media-plate mx-auto mt-4 max-w-[120svh]">
+                <ProjectIntro key={p.slug} slug={p.slug} title={p.title} poster={p.cover.img.src} />
+              </div>
+            ) : null}
+
             <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <h1 className="text-[clamp(2.35rem,5.4vw,4.35rem)] leading-[1.0] font-extrabold tracking-[-0.035em] text-ink">
                   {p.title}
                 </h1>
+                <p className="mt-2.5 font-display text-lg font-semibold tracking-[-0.02em] text-accent-ink md:text-xl">
+                  {p.role}
+                </p>
                 <p className="mt-4 max-w-[56ch] text-[1.125rem] leading-[1.55] text-muted md:text-[1.2rem]">
-                  {p.intro}
+                  {p.summary}
                 </p>
               </div>
 
@@ -74,44 +85,19 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                         rel="noopener noreferrer"
                         className={
                           i === 0
-                            ? "inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent px-5 text-[0.9375rem] font-medium text-surface transition-colors duration-(--dur-fast) hover:bg-accent-hover"
-                            : "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink transition-colors duration-(--dur-fast) hover:border-accent hover:text-accent-ink"
+                            ? "inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 text-[0.9375rem] font-medium text-surface transition-[background-color,transform] duration-(--dur-fast) hover:bg-accent-hover motion-safe:hover:-translate-y-0.5 active:translate-y-0"
+                            : "inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 text-[0.9375rem] font-medium text-ink shadow-[0_1px_2px_rgb(14_19_31/0.04)] transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/60 hover:bg-accent-soft/65 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
                         }
                       >
+                        <BrandLinkIcon href={l.href} className="size-4" />
                         {l.label}
-                        <ArrowUpRightIcon className="size-4" />
+                        <ArrowUpRightIcon className="size-3.5 opacity-75" />
                       </a>
                     </li>
                   ))}
                 </ul>
               ) : null}
             </div>
-
-            {/* Structured project facts */}
-            <dl className="mt-8 grid gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-2 lg:grid-cols-4">
-              {p.facts.map(([term, detail]) => (
-                <div key={term}>
-                  <dt className="text-[0.8125rem] font-semibold text-accent-ink">{term}</dt>
-                  <dd className="mt-1 text-[0.9375rem] leading-snug text-ink/90">{detail}</dd>
-                </div>
-              ))}
-            </dl>
-
-            {/* Engineering & product highlights */}
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {p.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 rounded-card border border-line bg-surface/75 px-5 py-4 text-[0.9375rem] leading-relaxed text-muted"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 size-1.5 shrink-0 rounded-xs bg-accent"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <CaseStudyGallery
@@ -119,7 +105,29 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             cover={p.cover}
             note={p.note}
             sections={p.sections}
-          />
+          >
+            <section aria-labelledby="overview" className="mt-12 grid gap-8 lg:grid-cols-[22rem_1fr] lg:gap-12">
+              <div>
+                <h2 id="overview" className="text-3xl font-bold tracking-tight">Overview</h2>
+                <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+                  {p.facts.map(([term, detail]) => (
+                    <div key={term}>
+                      <dt className="text-sm font-semibold text-accent-ink">{term}</dt>
+                      <dd className="mt-1 text-[0.9375rem] leading-snug">{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div>
+                <p className="max-w-[65ch] text-lg leading-relaxed">{p.intro}</p>
+                <ul className="mt-6 max-w-[72ch] divide-y divide-line text-muted">
+                  {p.highlights.map((item) => (
+                    <li key={item} className="py-4">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          </CaseStudyGallery>
 
           {/* Previous / Next Project Navigation */}
           <nav
@@ -129,7 +137,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <Link
               href={`/work/${prev.slug}`}
               transitionTypes={["nav-back"]}
-              className="group flex flex-col rounded-card border border-line bg-surface p-6 transition-colors duration-(--dur-fast) hover:border-accent"
+              className="group flex flex-col py-4"
             >
               <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted">
                 <ArrowLeftIcon className="size-3.5 transition-transform duration-(--dur-fast) group-hover:-translate-x-0.5" />

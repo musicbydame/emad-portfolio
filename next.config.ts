@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
+  async redirects() {
+    return [
+      {
+        source: "/work/music-by-dame",
+        destination: "/work/dame",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

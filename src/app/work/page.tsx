@@ -6,7 +6,7 @@ import { WorkArchive } from "@/components/work-archive";
 export const metadata: Metadata = {
   title: "All work",
   description:
-    "Audio plug-ins, Mac apps, music, and an IT certification trainer by Emad Ahang.",
+    "Explore Emad Ahang’s audio plug-ins, music, and Mac apps, including Simmer for monitoring AI agents and Kenning for IT certification practice.",
 };
 
 export default function AllWork() {

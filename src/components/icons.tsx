@@ -63,14 +63,6 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
-export function ExpandIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5 11.75 8.25M3.5 16.5l4.75-4.75" />
-    </svg>
-  );
-}
-
 export function GitHubIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -100,7 +92,42 @@ export function InstagramIcon(props: IconProps) {
 export function SpotifyIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 0 1-.33-1.46c4.57-1.04 8.49-.6 11.66 1.34a.75.75 0 0 1 .25 1.03Zm1.22-2.72a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.36-1.32 9.78-.68 13.49 1.6a.94.94 0 0 1 .31 1.29Zm.1-2.83c-3.87-2.3-10.26-2.51-13.96-1.39a1.12 1.12 0 1 1-.65-2.15c4.25-1.29 11.31-1.04 15.76 1.6a1.12 1.12 0 0 1-1.15 1.94Z" />
+      <path
+        transform="translate(1.2 1.2) scale(0.9)"
+        d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.72 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"
+      />
     </svg>
   );
+}
+
+export function SoundCloudIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <rect x="1.2" y="13.4" width="1.25" height="3.9" rx="0.62" />
+      <rect x="3.3" y="11.1" width="1.25" height="6.2" rx="0.62" />
+      <rect x="5.4" y="12.1" width="1.25" height="5.2" rx="0.62" />
+      <rect x="7.5" y="9.7" width="1.25" height="7.6" rx="0.62" />
+      <rect x="9.6" y="8.4" width="1.25" height="8.9" rx="0.62" />
+      <path d="M12.25 7.45a4.68 4.68 0 0 1 7.12 4.18 2.86 2.86 0 0 1 3.43 2.81 2.86 2.86 0 0 1-2.86 2.86h-7.69a.55.55 0 0 1-.55-.55V8c0-.24.16-.46.55-.55Z" />
+    </svg>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.6 9h16.8M3.6 15h16.8" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" />
+    </svg>
+  );
+}
+
+export function BrandLinkIcon({ href, ...props }: IconProps & { href: string }) {
+  if (href.includes("github.com")) return <GitHubIcon {...props} />;
+  if (href.includes("linkedin.com")) return <LinkedInIcon {...props} />;
+  if (href.includes("instagram.com")) return <InstagramIcon {...props} />;
+  if (href.includes("spotify.com")) return <SpotifyIcon {...props} />;
+  if (href.includes("soundcloud.com")) return <SoundCloudIcon {...props} />;
+  return <GlobeIcon {...props} />;
 }

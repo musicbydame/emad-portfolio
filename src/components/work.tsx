@@ -1,64 +1,143 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ArrowUpRightIcon } from "@/components/icons";
+import { ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
 import type { Project } from "@/content/projects";
+
+const SHORT_LABEL: Record<string, string> = {
+  "chained-up-audio": "Audio plug-in suite",
+  syncopate: "Mac reel editor",
+  phrasewax: "Sample digger",
+  dame: "House producer and DJ project",
+  simmer: "AI agent monitor for Mac",
+  "dame-terminal": "macOS operations hub",
+  kenning: "IT exam trainer",
+};
 
 export function Work({
   project,
-  sizes,
-  eager = false,
-  className,
+  eager,
+  wide = false,
+  onPreview,
 }: {
   project: Project;
-  sizes: string;
-  eager?: boolean;
-  className?: string;
+  eager: boolean;
+  wide?: boolean;
+  onPreview?: (slug: string, trigger: HTMLElement) => void;
 }) {
-  const imgPosition = project.slug === "music-by-dame" ? "object-center" : "object-top";
+  const cover = (
+    <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+      <span className="project-cover" data-project={project.slug}>
+        <Image
+          src={project.cover.img}
+          alt={project.cover.alt}
+          sizes={
+            wide
+              ? "(min-width: 82rem) 42rem, (min-width: 48rem) 50vw, 90vw"
+              : "(min-width: 82rem) 34rem, (min-width: 48rem) 44vw, 90vw"
+          }
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
+          className="work-media-img"
+        />
+      </span>
+    </ViewTransition>
+  );
+
+  const media = onPreview ? (
+    <button
+      type="button"
+      className="relative z-10 block w-full cursor-zoom-in rounded-card"
+      aria-label={`Preview ${project.title}`}
+      onClick={(e) => onPreview(project.slug, e.currentTarget)}
+    >
+      {cover}
+    </button>
+  ) : (
+    cover
+  );
+
+  const externalLinks = project.links.length > 0 && (
+    <ul
+      aria-label={`${project.title} links`}
+      className={`relative z-20 flex flex-wrap items-center gap-2 ${wide ? "mt-5" : "mt-3"}`}
+    >
+      {project.links.map((link) => (
+        <li key={link.href}>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-control border border-line bg-canvas px-3 text-sm font-medium text-muted transition-[color,background-color,border-color,transform] duration-(--dur-fast) hover:border-accent/45 hover:bg-accent-soft/70 hover:text-accent-ink motion-safe:hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <BrandLinkIcon href={link.href} className="size-4" />
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  if (wide) {
+    return (
+      <article className="relative md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8 md:rounded-panel md:border md:border-line md:bg-surface md:p-5 md:shadow-(--shadow-card) md:transition-colors md:duration-(--dur-fast) md:hover:border-accent/45">
+        <div>{media}</div>
+        <div className="mt-4 md:mt-0 md:pr-3">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 className="font-display text-2xl leading-tight font-bold tracking-tight md:text-3xl">
+                <Link
+                  href={`/work/${project.slug}`}
+                  transitionTypes={["nav-forward"]}
+                  className="after:absolute after:inset-0 after:rounded-card md:after:rounded-panel hover:text-accent-ink"
+                >
+                  {project.title}
+                  <ArrowUpRightIcon className="ml-1 inline size-5 align-baseline text-accent-ink md:size-6" />
+                </Link>
+              </h3>
+              <p className="mt-1 text-[0.9375rem] font-medium text-accent-ink">
+                {SHORT_LABEL[project.slug] ?? project.role}
+              </p>
+            </div>
+            <span className="pt-1 text-sm text-muted tabular-nums">{project.year}</span>
+          </div>
+          <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted">
+            {onPreview ? project.spotlight : project.summary}
+          </p>
+          <p className="mt-3 text-sm font-medium text-ink/75">{project.stack}</p>
+          {externalLinks}
+        </div>
+      </article>
+    );
+  }
 
   return (
-    <article className={className}>
-      <Link
-        href={`/work/${project.slug}`}
-        transitionTypes={["nav-forward"]}
-        className="work-card group block rounded-panel focus-visible:outline-offset-4"
-      >
-        <div className="media-plate p-2">
-          <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-            <div className="media-plate-inner relative aspect-[16/10] w-full bg-bezel">
-              <Image
-                src={project.cover.img}
-                alt={project.cover.alt}
-                fill
-                sizes={sizes}
-                loading={eager ? "eager" : "lazy"}
-                fetchPriority={eager ? "high" : undefined}
-                className={`work-media-img object-cover ${imgPosition}`}
-              />
-            </div>
-          </ViewTransition>
+    <article className="relative">
+      {media}
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <div>
+          <h3 className="font-display text-2xl leading-tight font-bold tracking-tight">
+            <Link
+              href={`/work/${project.slug}`}
+              transitionTypes={["nav-forward"]}
+              className="after:absolute after:inset-0 after:rounded-card hover:text-accent-ink"
+            >
+              {project.title}
+              <ArrowUpRightIcon className="ml-1 inline size-5 align-baseline text-accent-ink" />
+            </Link>
+          </h3>
+          <p className="mt-1 text-[0.9375rem] text-muted">{SHORT_LABEL[project.slug] ?? project.role}</p>
         </div>
-
-        <div className="mt-4 flex items-start justify-between gap-4 px-1">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h3 className="font-display text-[1.25rem] leading-tight font-bold tracking-[-0.02em] text-ink transition-colors duration-(--dur-fast) group-hover:text-accent-ink">
-                {project.title}
-              </h3>
-              <span className="text-[0.875rem] text-muted">{project.role}</span>
-            </div>
-            <p className="mt-1.5 max-w-[54ch] text-[0.9375rem] leading-relaxed text-muted">
-              {project.summary}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2 pt-0.5 text-[0.8125rem] font-medium text-muted">
-            <span className="tabular-nums">{project.year}</span>
-            <ArrowUpRightIcon className="size-4 text-muted/70 transition-transform duration-(--dur-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink" />
-          </div>
+        <span className="text-sm text-muted tabular-nums">{project.year}</span>
+      </div>
+      <div className="project-detail">
+        <div>
+          <p className={onPreview ? undefined : "hidden"}>{project.spotlight}</p>
+          <p className="mt-2 text-sm font-medium">{project.stack}</p>
         </div>
-      </Link>
+      </div>
+      {!onPreview && <p className="mt-3 max-w-[56ch] text-muted">{project.summary}</p>}
+      {!onPreview && externalLinks}
     </article>
   );
 }

@@ -1,9 +1,7 @@
 @import "tailwindcss";
-@import "./scrollcraft.css" layer(base);
 
 /*
  * Design tokens — Bright architectural studio canvas + electric studio cobalt.
- * Overrides scroll-craft base tokens without editing scrollcraft.css.
  */
 @theme {
   --font-display: var(--font-bricolage), system-ui, sans-serif;
@@ -24,37 +22,27 @@
   --color-accent-hover: #1342c2;
   --color-accent-soft: rgb(29 94 255 / 0.09);
 
-  /* Dark hardware bezel & midnight sapphire photo ground */
+  /* Dark hardware bezel & midnight backdrop */
   --color-bezel: #0b1121;
   --color-midnight: #070d1e;
 
-  /* Spacing & radius scale */
+  /* Radius scale */
   --radius-control: 0.5rem;
   --radius-card: 0.875rem;
   --radius-panel: 1.25rem;
 
-  /* Motion tokens (no bounce overshoot) */
+  /* Motion tokens */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;
-  --dur-base: 380ms;
-  --dur-slow: 640ms;
+  --dur-base: 320ms;
+  --dur-slow: 520ms;
 }
 
 :root {
   color-scheme: light;
-  --sc-canvas: #f6f8fb;
-  --sc-surface: #ffffff;
-  --sc-ink: #0e131f;
-  --sc-ink-soft: #4f5c73;
-  --sc-accent: #1d5eff;
-  --sc-accent-ink: #ffffff;
-  --sc-font-display: var(--font-bricolage), system-ui, sans-serif;
-  --sc-font-text: var(--font-golos), system-ui, sans-serif;
-
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
-  --shadow-card: 0 1px 2px rgb(14 19 31 / 0.05), 0 14px 32px -16px rgb(14 19 31 / 0.14);
-  --shadow-lifted: 0 4px 14px -2px rgb(14 19 31 / 0.08), 0 26px 52px -18px rgb(14 19 31 / 0.22);
-  --shadow-hero: 0 8px 24px -6px rgb(9 17 40 / 0.22), 0 32px 64px -24px rgb(9 17 40 / 0.34);
+  --shadow-card: 0 1px 2px rgb(14 19 31 / 0.05), 0 12px 28px -16px rgb(14 19 31 / 0.14);
+  --shadow-hero: 0 8px 24px -6px rgb(9 17 40 / 0.2), 0 32px 64px -24px rgb(9 17 40 / 0.32);
 }
 
 html {
@@ -100,12 +88,7 @@ p {
   padding-inline: var(--gutter);
 }
 
-/* Deep midnight-sapphire color grade for the hero stage photograph */
-.photo-grade-blue {
-  filter: contrast(1.16) saturate(1.22) brightness(0.88);
-}
-
-/* Choreographed first-paint entrance */
+/* First-paint entrance */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -119,10 +102,87 @@ p {
 
 .rise {
   animation: rise-in 420ms var(--ease-out-expo) both;
-  animation-delay: calc(var(--i, 0) * 35ms);
+  animation-delay: calc(var(--i, 0) * 45ms);
 }
 
-/* Gallery frame & interactive card polish */
+/* Pop-up modal entrance */
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scrim {
+  animation: scrim-in 200ms ease-out both;
+}
+
+.animate-modal {
+  animation: modal-pop 280ms var(--ease-out-expo) both;
+}
+
+.project-cover {
+  display: flex;
+  aspect-ratio: 16 / 10;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #d7e6ff, #8dabee);
+}
+
+.project-cover[data-project="syncopate"] {
+  background: linear-gradient(135deg, #ffe5d3, #eda994);
+}
+
+.project-cover[data-project="phrasewax"] {
+  background: linear-gradient(135deg, #f6ecd2, #d9ba89);
+}
+
+.project-cover[data-project="simmer"] {
+  background: linear-gradient(135deg, #d1ebf4, #9dc0d9);
+}
+
+.project-cover[data-project="dame-terminal"] {
+  background: linear-gradient(135deg, #d1ede6, #8bb9b0);
+}
+
+.project-cover[data-project="kenning"] {
+  background: linear-gradient(135deg, #e3e3ff, #b6acdf);
+}
+
+.project-cover img {
+  max-width: 85%;
+  max-height: 84%;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-hero);
+}
+
+.project-cover[data-project="dame"] img {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Case study screenshots */
 .media-plate {
   position: relative;
   overflow: hidden;
@@ -131,9 +191,9 @@ p {
   box-shadow: var(--shadow-card);
   border: 1px solid var(--color-line);
   transition:
+    transform var(--dur-base) var(--ease-out-expo),
     box-shadow var(--dur-base) var(--ease-out-expo),
-    border-color var(--dur-fast) ease-out,
-    transform var(--dur-base) var(--ease-out-expo);
+    border-color var(--dur-fast) ease-out;
 }
 
 .media-plate-inner {
@@ -141,54 +201,68 @@ p {
   overflow: hidden;
 }
 
-/* Gallery exhibition card driven inside scroll-craft pan rail */
-.gallery-card {
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  box-shadow: var(--shadow-card);
-  transition:
-    box-shadow var(--dur-base) var(--ease-out-expo),
-    border-color var(--dur-fast) ease-out;
-}
-
-@media (hover: hover) {
-  .work-card:hover .media-plate,
-  .gallery-card:hover {
-    box-shadow: var(--shadow-lifted);
-    border-color: rgb(29 94 255 / 0.36);
-  }
-
-  .work-card:hover .media-plate {
-    transform: translateY(-2px);
-  }
-
-  .work-card:hover .work-media-img,
-  .gallery-card:hover .work-media-img {
-    transform: scale(1.02);
-  }
-
-  .index-list:has(.index-row:hover) .index-row:not(:hover) {
-    opacity: 0.44;
-  }
-}
-
-.index-list:has(.index-row:focus-visible) .index-row:not(:focus-visible) {
-  opacity: 0.44;
-}
-
-.index-row {
-  transition:
-    opacity var(--dur-base) var(--ease-out-expo),
-    background-color var(--dur-fast) ease-out,
-    color var(--dur-fast) ease-out;
-}
-
 .work-media-img {
   transition: transform var(--dur-slow) var(--ease-out-expo);
 }
 
-/* Hide scrollbars on horizontal touch rails without disabling scroll */
+@media (hover: hover) {
+  article:hover .work-media-img {
+    transform: scale(1.035);
+  }
+}
+
+.project-detail {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+
+.project-detail p + p {
+  color: var(--color-accent-ink);
+}
+
+@media (hover: hover) and (min-width: 40rem) {
+  .project-detail {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 11;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 0;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    color: var(--color-surface);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .project-detail > div {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    padding-top: 3rem;
+    background: linear-gradient(transparent, rgb(7 13 30 / 95%) 3rem, var(--color-midnight));
+  }
+
+  .project-detail p:first-child {
+    display: block;
+    line-height: 1.45;
+  }
+
+  .project-detail p + p {
+    color: var(--color-surface-subtle);
+  }
+
+  article:is(:hover, :has(:focus-visible)) .project-detail {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-detail {
+      transition: opacity var(--dur-fast) ease-out;
+    }
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -215,7 +289,7 @@ p {
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 420ms;
+  animation-duration: 400ms;
   animation-timing-function: var(--ease-out-expo);
 }
 
@@ -230,31 +304,31 @@ p {
 }
 
 ::view-transition-old(.nav-forward) {
-  --slide-x: -44px;
+  --slide-x: -40px;
   animation:
     150ms ease-in both vt-fade reverse,
-    380ms var(--ease-out-expo) both vt-slide reverse;
+    360ms var(--ease-out-expo) both vt-slide reverse;
 }
 
 ::view-transition-new(.nav-forward) {
-  --slide-x: 44px;
+  --slide-x: 40px;
   animation:
-    220ms ease-out 120ms both vt-fade,
-    380ms var(--ease-out-expo) both vt-slide;
+    200ms ease-out 110ms both vt-fade,
+    360ms var(--ease-out-expo) both vt-slide;
 }
 
 ::view-transition-old(.nav-back) {
-  --slide-x: 44px;
+  --slide-x: 40px;
   animation:
     150ms ease-in both vt-fade reverse,
-    380ms var(--ease-out-expo) both vt-slide reverse;
+    360ms var(--ease-out-expo) both vt-slide reverse;
 }
 
 ::view-transition-new(.nav-back) {
-  --slide-x: -44px;
+  --slide-x: -40px;
   animation:
-    220ms ease-out 120ms both vt-fade,
-    380ms var(--ease-out-expo) both vt-slide;
+    200ms ease-out 110ms both vt-fade,
+    360ms var(--ease-out-expo) both vt-slide;
 }
 
 @keyframes vt-fade {
@@ -281,14 +355,14 @@ p {
     scroll-behavior: auto;
   }
 
-  .rise {
+  .rise,
+  .animate-scrim,
+  .animate-modal {
     animation: none;
   }
 
   .media-plate,
-  .gallery-card,
-  .work-media-img,
-  .index-row {
+  .work-media-img {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }
