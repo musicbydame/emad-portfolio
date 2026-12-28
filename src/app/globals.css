@@ -194,6 +194,11 @@ p {
   background: linear-gradient(#39444c, #111417);
 }
 
+/* The tall star above DAME puts the visual center below the SVG midpoint. */
+.brand[data-project="dame"] img {
+  translate: 0 -20%;
+}
+
 /*
  * Home gallery. From 48rem: small logos scroll down the left while the preview stays
  * pinned beside them. Below that there's no room, so the logos become a swipeable row.
