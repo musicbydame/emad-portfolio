@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { useRef, useState, ViewTransition, type PointerEvent } from "react";
 import { ArrowUpRightIcon, BrandLinkIcon } from "@/components/icons";
 import type { Project } from "@/content/projects";
 
@@ -25,6 +27,24 @@ export function Work({
   wide?: boolean;
   onPreview?: (slug: string, trigger: HTMLElement) => void;
 }) {
+  const [playing, setPlaying] = useState(false);
+  const hoverTimer = useRef<number>(undefined);
+
+  const stopVideo = () => {
+    window.clearTimeout(hoverTimer.current);
+    setPlaying(false);
+  };
+  const startVideo = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Wait briefly so sweeping across the grid doesn't download every video.
+    hoverTimer.current = window.setTimeout(() => setPlaying(true), 150);
+  };
+  const hoverVideo = project.video && {
+    onPointerEnter: startVideo,
+    onPointerLeave: stopVideo,
+    onClick: stopVideo,
+  };
+
   const cover = (
     <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
       <span className="project-cover" data-project={project.slug}>
@@ -40,6 +60,20 @@ export function Work({
           fetchPriority={eager ? "high" : undefined}
           className="work-media-img"
         />
+        {playing && (
+          <video
+            src={`/media/${project.slug}/intro.mp4`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden
+            tabIndex={-1}
+            onPlaying={(e) => {
+              e.currentTarget.dataset.playing = "";
+            }}
+          />
+        )}
       </span>
     </ViewTransition>
   );
@@ -80,7 +114,7 @@ export function Work({
 
   if (wide) {
     return (
-      <article className="relative md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8 md:rounded-panel md:border md:border-line md:bg-surface md:p-5 md:shadow-(--shadow-card) md:transition-colors md:duration-(--dur-fast) md:hover:border-accent/45">
+      <article {...hoverVideo} className="relative md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr] md:items-center md:gap-8 md:rounded-panel md:border md:border-line md:bg-surface md:p-5 md:shadow-(--shadow-card) md:transition-colors md:duration-(--dur-fast) md:hover:border-accent/45">
         <div>{media}</div>
         <div className="mt-4 md:mt-0 md:pr-3">
           <div className="flex items-start justify-between gap-4">
@@ -112,7 +146,7 @@ export function Work({
   }
 
   return (
-    <article className="relative">
+    <article {...hoverVideo} className="relative">
       {media}
       <div className="mt-4 flex items-center justify-between gap-4">
         <div>
