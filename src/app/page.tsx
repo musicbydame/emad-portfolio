@@ -173,10 +173,10 @@ export default function Home() {
                 </p>
                 <h3 className="mt-8 font-display text-xl font-bold tracking-tight">IT support</h3>
                 <p className="mt-2 max-w-[50ch] leading-relaxed text-muted">
-                  I train under a senior IT administrator at a medical office in Chicago.
-                  When a Dell OptiPlex wouldn’t boot, I traced the failure through its UEFI
-                  boot order and a conflict between RAID and AHCI storage modes. I also
-                  rebuild Windows boot files to get workstations running again.
+                  I train under a senior IT administrator at a medical office in Chicago,
+                  helping keep the practice’s workstations and day-to-day tech running.
+                  I troubleshoot hardware, firmware, and Windows issues, handle system
+                  recovery and routine maintenance, and document fixes for the team.
                 </p>
                 <ul aria-label="Links" className="mt-6 flex flex-wrap items-center gap-2">
                   {aboutLinks.map(({ name, url, Icon }) => (
